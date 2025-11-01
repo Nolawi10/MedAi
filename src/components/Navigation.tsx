@@ -1,0 +1,54 @@
+import { Button } from "@/components/ui/button";
+import { useNavigate, useLocation } from "react-router-dom";
+import LanguageSelector from "./LanguageSelector";
+import { Home, Stethoscope, Leaf } from "lucide-react";
+
+const Navigation = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const isActive = (path: string) => location.pathname === path;
+
+  return (
+    <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border/50">
+      <div className="container mx-auto px-4 py-4">
+        <div className="flex items-center justify-between">
+          <button 
+            onClick={() => navigate('/')}
+            className="text-2xl font-bold flex items-center gap-2 hover:opacity-80 transition-opacity"
+          >
+            MedAI<span className="text-primary">እርሻ</span>
+          </button>
+
+          <div className="hidden md:flex items-center gap-2">
+            <Button 
+              variant={isActive('/') ? "default" : "ghost"}
+              onClick={() => navigate('/')}
+            >
+              <Home className="w-4 h-4" />
+              Home
+            </Button>
+            <Button 
+              variant={isActive('/symptom-checker') ? "default" : "ghost"}
+              onClick={() => navigate('/symptom-checker')}
+            >
+              <Stethoscope className="w-4 h-4" />
+              Symptom Checker
+            </Button>
+            <Button 
+              variant={isActive('/remedies') ? "default" : "ghost"}
+              onClick={() => navigate('/remedies')}
+            >
+              <Leaf className="w-4 h-4" />
+              Remedies
+            </Button>
+          </div>
+
+          <LanguageSelector />
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default Navigation;
