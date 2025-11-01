@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { 
   Brain, 
   Leaf, 
@@ -10,67 +11,69 @@ import {
   Mic
 } from "lucide-react";
 
-const features = [
-  {
-    icon: Brain,
-    title: "AI Symptom Checker",
-    description: "Describe symptoms in your language and get AI-powered health insights instantly.",
-    color: "text-primary"
-  },
-  {
-    icon: Leaf,
-    title: "Traditional Remedies",
-    description: "Access Ethiopian indigenous plant-based treatments with detailed preparation methods.",
-    color: "text-secondary"
-  },
-  {
-    icon: Stethoscope,
-    title: "Telemedicine",
-    description: "Connect with doctors and herbal specialists for professional consultation.",
-    color: "text-accent"
-  },
-  {
-    icon: MessageCircle,
-    title: "Multilingual Chatbot",
-    description: "Chat in Amharic, Tigrigna, or Afan Oromo with our AI health assistant.",
-    color: "text-primary"
-  },
-  {
-    icon: Apple,
-    title: "Ethiopian Nutrition",
-    description: "Get diet plans based on traditional Ethiopian foods and local ingredients.",
-    color: "text-secondary"
-  },
-  {
-    icon: MapPin,
-    title: "Health Centers",
-    description: "Find nearby clinics and traditional healers with GPS integration.",
-    color: "text-accent"
-  },
-  {
-    icon: Pill,
-    title: "Digital Prescriptions",
-    description: "Manage your treatments with reminders and digital prescription tracking.",
-    color: "text-primary"
-  },
-  {
-    icon: Mic,
-    title: "Voice Interaction",
-    description: "Speak naturally in your language instead of typing for easier access.",
-    color: "text-secondary"
-  }
-];
-
 const Features = () => {
+  const { t } = useLanguage();
+
+  const features = [
+    {
+      icon: Brain,
+      titleKey: 'features.aiChecker.title',
+      descKey: 'features.aiChecker.desc',
+      color: "text-primary"
+    },
+    {
+      icon: Leaf,
+      titleKey: 'features.remedies.title',
+      descKey: 'features.remedies.desc',
+      color: "text-secondary"
+    },
+    {
+      icon: Stethoscope,
+      titleKey: 'features.telemedicine.title',
+      descKey: 'features.telemedicine.desc',
+      color: "text-accent"
+    },
+    {
+      icon: MessageCircle,
+      titleKey: 'features.chatbot.title',
+      descKey: 'features.chatbot.desc',
+      color: "text-primary"
+    },
+    {
+      icon: Apple,
+      titleKey: 'features.nutrition.title',
+      descKey: 'features.nutrition.desc',
+      color: "text-secondary"
+    },
+    {
+      icon: MapPin,
+      titleKey: 'features.centers.title',
+      descKey: 'features.centers.desc',
+      color: "text-accent"
+    },
+    {
+      icon: Pill,
+      titleKey: 'features.prescriptions.title',
+      descKey: 'features.prescriptions.desc',
+      color: "text-primary"
+    },
+    {
+      icon: Mic,
+      titleKey: 'features.voice.title',
+      descKey: 'features.voice.desc',
+      color: "text-secondary"
+    }
+  ];
+
   return (
     <section className="py-24 bg-muted/30">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Comprehensive Health Platform
+            {t('features.title')}
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Everything you need for holistic healthcare, combining AI technology with Ethiopian traditional wisdom
+            {t('features.subtitle')}
           </p>
         </div>
 
@@ -82,8 +85,8 @@ const Features = () => {
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <feature.icon className={`w-10 h-10 ${feature.color} mb-4`} />
-              <h3 className="text-lg font-semibold mb-2">{feature.title}</h3>
-              <p className="text-sm text-muted-foreground">{feature.description}</p>
+              <h3 className="text-lg font-semibold mb-2">{t(feature.titleKey)}</h3>
+              <p className="text-sm text-muted-foreground">{t(feature.descKey)}</p>
             </Card>
           ))}
         </div>

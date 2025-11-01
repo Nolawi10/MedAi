@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Brain, Loader2, AlertCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -11,12 +12,13 @@ const SymptomChecker = () => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [result, setResult] = useState<any>(null);
   const { toast } = useToast();
+  const { t } = useLanguage();
 
   const analyzeSymptoms = async () => {
     if (!symptoms.trim()) {
       toast({
-        title: "Please describe your symptoms",
-        description: "Enter at least a brief description of what you're experiencing.",
+        title: t('symptom.error'),
+        description: t('symptom.errorDesc'),
         variant: "destructive"
       });
       return;
@@ -55,10 +57,10 @@ const SymptomChecker = () => {
           <div className="text-center mb-12 animate-fade-in">
             <Brain className="w-16 h-16 text-primary mx-auto mb-4" />
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              AI Symptom Checker
+              {t('symptom.title')}
             </h1>
             <p className="text-xl text-muted-foreground">
-              Describe your symptoms and get AI-powered health insights
+              {t('symptom.subtitle')}
             </p>
           </div>
 
@@ -66,10 +68,10 @@ const SymptomChecker = () => {
             <div className="space-y-6">
               <div>
                 <label className="block text-sm font-medium mb-2">
-                  Describe your symptoms
+                  {t('symptom.label')}
                 </label>
                 <Textarea
-                  placeholder="Example: I have a headache, runny nose, and feel tired..."
+                  placeholder={t('symptom.placeholder')}
                   value={symptoms}
                   onChange={(e) => setSymptoms(e.target.value)}
                   rows={6}
@@ -87,12 +89,12 @@ const SymptomChecker = () => {
                 {isAnalyzing ? (
                   <>
                     <Loader2 className="w-5 h-5 animate-spin" />
-                    Analyzing...
+                    {t('symptom.analyzing')}
                   </>
                 ) : (
                   <>
                     <Brain className="w-5 h-5" />
-                    Analyze Symptoms
+                    {t('symptom.analyze')}
                   </>
                 )}
               </Button>
@@ -106,15 +108,14 @@ const SymptomChecker = () => {
                 <div className="flex gap-3">
                   <AlertCircle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
                   <div className="text-sm">
-                    <strong>Important:</strong> This is an AI-powered preliminary assessment. 
-                    Always consult with a healthcare professional for proper diagnosis and treatment.
+                    <strong>{t('symptom.disclaimer').split('.')[0]}:</strong> {t('symptom.disclaimer').split('.').slice(1).join('.')}
                   </div>
                 </div>
               </Card>
 
               {/* Possible Conditions */}
               <Card className="p-6 bg-gradient-card">
-                <h2 className="text-2xl font-bold mb-4">Possible Conditions</h2>
+                <h2 className="text-2xl font-bold mb-4">{t('symptom.conditions')}</h2>
                 <div className="space-y-3">
                   {result.conditions.map((condition: any, index: number) => (
                     <div 
@@ -135,7 +136,7 @@ const SymptomChecker = () => {
 
               {/* Recommendations */}
               <Card className="p-6 bg-gradient-card">
-                <h2 className="text-2xl font-bold mb-4">Recommendations</h2>
+                <h2 className="text-2xl font-bold mb-4">{t('symptom.recommendations')}</h2>
                 <ul className="space-y-2">
                   {result.recommendations.map((rec: string, index: number) => (
                     <li key={index} className="flex gap-3">
@@ -149,7 +150,7 @@ const SymptomChecker = () => {
               {/* Traditional Remedies */}
               <Card className="p-6 bg-gradient-card">
                 <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                  Traditional Ethiopian Remedies
+                  {t('symptom.traditional')}
                   <span className="text-secondary">🌿</span>
                 </h2>
                 <div className="space-y-3">

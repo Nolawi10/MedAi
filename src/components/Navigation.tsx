@@ -1,11 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router-dom";
 import LanguageSelector from "./LanguageSelector";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Home, Stethoscope, Leaf } from "lucide-react";
 
 const Navigation = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { t } = useLanguage();
 
   const isActive = (path: string) => location.pathname === path;
 
@@ -26,21 +28,21 @@ const Navigation = () => {
               onClick={() => navigate('/')}
             >
               <Home className="w-4 h-4" />
-              Home
+              {t('nav.home')}
             </Button>
             <Button 
               variant={isActive('/symptom-checker') ? "default" : "ghost"}
               onClick={() => navigate('/symptom-checker')}
             >
               <Stethoscope className="w-4 h-4" />
-              Symptom Checker
+              {t('nav.symptomChecker')}
             </Button>
             <Button 
               variant={isActive('/remedies') ? "default" : "ghost"}
               onClick={() => navigate('/remedies')}
             >
               <Leaf className="w-4 h-4" />
-              Remedies
+              {t('nav.remedies')}
             </Button>
           </div>
 

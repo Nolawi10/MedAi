@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import Navigation from "@/components/Navigation";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Leaf, Search } from "lucide-react";
 import { useState } from "react";
 import remediesImage from "@/assets/remedies-herbs.jpg";
@@ -58,6 +59,7 @@ const remediesData = [
 
 const Remedies = () => {
   const [search, setSearch] = useState("");
+  const { t } = useLanguage();
 
   const filteredRemedies = remediesData.filter(remedy =>
     remedy.name.toLowerCase().includes(search.toLowerCase()) ||
@@ -74,10 +76,10 @@ const Remedies = () => {
         <div className="text-center mb-12 animate-fade-in">
           <Leaf className="w-16 h-16 text-primary mx-auto mb-4" />
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Traditional Remedies Library
+            {t('remedies.title')}
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Explore Ethiopian indigenous plant-based treatments with detailed preparation methods
+            {t('remedies.subtitle')}
           </p>
         </div>
 
@@ -96,7 +98,7 @@ const Remedies = () => {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
             <Input
               type="text"
-              placeholder="Search remedies by name, condition, or category..."
+              placeholder={t('remedies.search')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-10"
@@ -127,7 +129,7 @@ const Remedies = () => {
 
               <div className="space-y-3">
                 <div>
-                  <h4 className="text-sm font-semibold mb-2 text-muted-foreground">Used for:</h4>
+                  <h4 className="text-sm font-semibold mb-2 text-muted-foreground">{t('remedies.usedFor')}</h4>
                   <div className="flex flex-wrap gap-2">
                     {remedy.uses.map((use, i) => (
                       <span 
@@ -141,7 +143,7 @@ const Remedies = () => {
                 </div>
 
                 <div>
-                  <h4 className="text-sm font-semibold mb-2 text-muted-foreground">Preparation:</h4>
+                  <h4 className="text-sm font-semibold mb-2 text-muted-foreground">{t('remedies.preparation')}</h4>
                   <p className="text-sm">{remedy.preparation}</p>
                 </div>
               </div>
@@ -152,7 +154,7 @@ const Remedies = () => {
         {filteredRemedies.length === 0 && (
           <div className="text-center py-12">
             <p className="text-lg text-muted-foreground">
-              No remedies found. Try a different search term.
+              {t('remedies.noResults')}
             </p>
           </div>
         )}

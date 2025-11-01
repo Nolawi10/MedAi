@@ -1,10 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
 import heroImage from "@/assets/hero-medicine.jpg";
 import { Stethoscope, Brain, Languages } from "lucide-react";
 
 const Hero = () => {
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   return (
     <section className="relative min-h-[90vh] flex items-center overflow-hidden">
@@ -24,7 +26,7 @@ const Hero = () => {
           <div className="flex items-center gap-2 mb-6">
             <div className="h-1 w-12 bg-gradient-hero rounded-full" />
             <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-              AI-Powered Ethiopian Health Platform
+              {t('hero.subtitle')}
             </span>
           </div>
           
@@ -33,8 +35,7 @@ const Hero = () => {
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">
-            Bridging ancient Ethiopian healing wisdom with modern AI technology. 
-            Get personalized health guidance in your language, powered by traditional medicine knowledge.
+            {t('hero.description')}
           </p>
 
           <div className="flex flex-wrap gap-4 mb-12">
@@ -45,7 +46,7 @@ const Hero = () => {
               className="text-lg"
             >
               <Brain className="w-5 h-5" />
-              Check Symptoms
+              {t('hero.checkSymptoms')}
             </Button>
             <Button 
               variant="secondary" 
@@ -54,7 +55,7 @@ const Hero = () => {
               className="text-lg"
             >
               <Stethoscope className="w-5 h-5" />
-              Explore Remedies
+              {t('hero.exploreRemedies')}
             </Button>
           </div>
 
@@ -63,17 +64,17 @@ const Hero = () => {
             <div className="text-center p-4 bg-card/50 backdrop-blur rounded-lg border border-border/50">
               <Languages className="w-6 h-6 text-primary mx-auto mb-2" />
               <div className="text-2xl font-bold text-foreground">3+</div>
-              <div className="text-sm text-muted-foreground">Languages</div>
+              <div className="text-sm text-muted-foreground">{t('hero.languages')}</div>
             </div>
             <div className="text-center p-4 bg-card/50 backdrop-blur rounded-lg border border-border/50">
               <Stethoscope className="w-6 h-6 text-secondary mx-auto mb-2" />
               <div className="text-2xl font-bold text-foreground">100+</div>
-              <div className="text-sm text-muted-foreground">Remedies</div>
+              <div className="text-sm text-muted-foreground">{t('hero.remedies')}</div>
             </div>
             <div className="text-center p-4 bg-card/50 backdrop-blur rounded-lg border border-border/50">
               <Brain className="w-6 h-6 text-accent mx-auto mb-2" />
               <div className="text-2xl font-bold text-foreground">AI</div>
-              <div className="text-sm text-muted-foreground">Powered</div>
+              <div className="text-sm text-muted-foreground">{t('hero.powered')}</div>
             </div>
           </div>
         </div>
