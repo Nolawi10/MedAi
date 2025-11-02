@@ -54,6 +54,86 @@ const remediesData = [
     preparation: "Add seeds to coffee or use as spice in cooking",
     category: "Digestive",
     emoji: "🌾"
+  },
+  {
+    name: "Turmeric (Ird)",
+    amharic: "እርድ",
+    uses: ["Anti-inflammatory", "Joint pain", "Wound healing"],
+    preparation: "Mix powder with warm milk or apply paste to wounds",
+    category: "Pain Relief",
+    emoji: "🟡"
+  },
+  {
+    name: "Black Seed (Tikur Azmud)",
+    amharic: "ጥቁር አዝሙድ",
+    uses: ["Immune boost", "Allergies", "Asthma"],
+    preparation: "Grind seeds, mix with honey, take daily",
+    category: "Immunity",
+    emoji: "⚫"
+  },
+  {
+    name: "Neem (Kinina)",
+    amharic: "ኪኒና",
+    uses: ["Skin conditions", "Infections", "Dental health"],
+    preparation: "Boil leaves for tea or use as mouthwash",
+    category: "Skin & Dental",
+    emoji: "🍃"
+  },
+  {
+    name: "Aloe Vera (Eret)",
+    amharic: "እረት",
+    uses: ["Burns", "Digestive issues", "Skin care"],
+    preparation: "Extract gel from leaves, apply topically or consume",
+    category: "Skin Health",
+    emoji: "🌵"
+  },
+  {
+    name: "Cinnamon (Kerefa)",
+    amharic: "ቀረፋ",
+    uses: ["Blood sugar", "Circulation", "Digestion"],
+    preparation: "Add powder to tea or food",
+    category: "Metabolic",
+    emoji: "🟤"
+  },
+  {
+    name: "Lemon (Lomi)",
+    amharic: "ሎሚ",
+    uses: ["Vitamin C", "Detox", "Immunity"],
+    preparation: "Squeeze in warm water, drink in morning",
+    category: "Immunity",
+    emoji: "🍋"
+  },
+  {
+    name: "Honey (Mar)",
+    amharic: "ማር",
+    uses: ["Cough", "Wound healing", "Energy"],
+    preparation: "Consume directly or mix with warm water/tea",
+    category: "General Health",
+    emoji: "🍯"
+  },
+  {
+    name: "Flax Seeds (Telba)",
+    amharic: "ተልባ",
+    uses: ["Digestion", "Heart health", "Omega-3"],
+    preparation: "Grind and mix with food or soak overnight",
+    category: "Digestive",
+    emoji: "🌰"
+  },
+  {
+    name: "Papaya (Papaya)",
+    amharic: "ፓፓያ",
+    uses: ["Digestion", "Parasites", "Skin health"],
+    preparation: "Eat ripe fruit or use seeds for parasites",
+    category: "Digestive",
+    emoji: "🥭"
+  },
+  {
+    name: "Coffee Leaves (Kuti)",
+    amharic: "ቁጥ",
+    uses: ["Energy", "Mental clarity", "Antioxidants"],
+    preparation: "Brew leaves as tea",
+    category: "Energy",
+    emoji: "☕"
   }
 ];
 

@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router-dom";
 import LanguageSelector from "./LanguageSelector";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Home, Stethoscope, Leaf } from "lucide-react";
+import { Home, Stethoscope, Leaf, BookOpen, Apple, Phone } from "lucide-react";
 
 const Navigation = () => {
   const navigate = useNavigate();
@@ -43,6 +43,27 @@ const Navigation = () => {
             >
               <Leaf className="w-4 h-4" />
               {t('nav.remedies')}
+            </Button>
+            <Button 
+              variant={isActive('/nutrition') ? "default" : "ghost"}
+              onClick={() => navigate('/nutrition')}
+            >
+              <Apple className="w-4 h-4" />
+              Nutrition
+            </Button>
+            <Button 
+              variant={isActive('/education') ? "default" : "ghost"}
+              onClick={() => navigate('/education')}
+            >
+              <BookOpen className="w-4 h-4" />
+              Education
+            </Button>
+            <Button 
+              variant={isActive('/emergency') ? "default" : "ghost"}
+              onClick={() => navigate('/emergency')}
+            >
+              <Phone className="w-4 h-4" />
+              Emergency
             </Button>
           </div>
 

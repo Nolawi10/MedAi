@@ -2,20 +2,49 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import Navigation from "@/components/Navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Brain, Loader2, AlertCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
+const symptomCategories = [
+  {
+    category: "Respiratory",
+    symptoms: ["Cough", "Shortness of breath", "Chest pain", "Sore throat", "Runny nose"]
+  },
+  {
+    category: "Digestive",
+    symptoms: ["Nausea", "Vomiting", "Diarrhea", "Stomach pain", "Loss of appetite"]
+  },
+  {
+    category: "General",
+    symptoms: ["Fever", "Fatigue", "Headache", "Dizziness", "Body aches"]
+  },
+  {
+    category: "Skin",
+    symptoms: ["Rash", "Itching", "Swelling", "Redness", "Dry skin"]
+  }
+];
+
 const SymptomChecker = () => {
   const [symptoms, setSymptoms] = useState("");
+  const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([]);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [result, setResult] = useState<any>(null);
   const { toast } = useToast();
   const { t } = useLanguage();
 
+  const toggleSymptom = (symptom: string) => {
+    setSelectedSymptoms(prev =>
+      prev.includes(symptom)
+        ? prev.filter(s => s !== symptom)
+        : [...prev, symptom]
+    );
+  };
+
   const analyzeSymptoms = async () => {
-    if (!symptoms.trim()) {
+    if (!symptoms.trim() && selectedSymptoms.length === 0) {
       toast({
         title: t('symptom.error'),
         description: t('symptom.errorDesc'),
@@ -74,9 +103,42 @@ const SymptomChecker = () => {
                   placeholder={t('symptom.placeholder')}
                   value={symptoms}
                   onChange={(e) => setSymptoms(e.target.value)}
-                  rows={6}
+                  rows={4}
                   className="resize-none"
                 />
+              </div>
+
+              {/* Multiple Choice Symptoms */}
+              <div>
+                <label className="block text-sm font-medium mb-4">
+                  {t('symptom.commonSymptoms')}
+                </label>
+                <div className="space-y-4">
+                  {symptomCategories.map((category) => (
+                    <div key={category.category} className="space-y-2">
+                      <h4 className="text-sm font-semibold text-muted-foreground">
+                        {category.category}
+                      </h4>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {category.symptoms.map((symptom) => (
+                          <div key={symptom} className="flex items-center space-x-2">
+                            <Checkbox
+                              id={symptom}
+                              checked={selectedSymptoms.includes(symptom)}
+                              onCheckedChange={() => toggleSymptom(symptom)}
+                            />
+                            <label
+                              htmlFor={symptom}
+                              className="text-sm cursor-pointer"
+                            >
+                              {symptom}
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <Button 
