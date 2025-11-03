@@ -11,6 +11,7 @@ import Remedies from "./pages/Remedies";
 import HealthEducation from "./pages/HealthEducation";
 import NutritionGuide from "./pages/NutritionGuide";
 import EmergencyContacts from "./pages/EmergencyContacts";
+import About from "./pages/About";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -29,6 +30,7 @@ const App = () => (
             <Route path="/education" element={<HealthEducation />} />
             <Route path="/nutrition" element={<NutritionGuide />} />
             <Route path="/emergency" element={<EmergencyContacts />} />
+            <Route path="/about" element={<About />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

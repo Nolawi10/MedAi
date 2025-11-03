@@ -1,0 +1,147 @@
+import { Card } from "@/components/ui/card";
+import Navigation from "@/components/Navigation";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { Users, Heart, Code, Lightbulb } from "lucide-react";
+
+const teamMembers = [
+  {
+    name: "Nolawi Hailu",
+    role: "Lead Developer & UI/UX Designer",
+    contributions: [
+      "Frontend architecture and design system",
+      "User interface and experience design",
+      "Multilingual support implementation"
+    ],
+    motto: "Design is not just what it looks like, design is how it works.",
+    color: "from-blue-500/20 to-purple-500/20"
+  },
+  {
+    name: "Zakir Nuredin",
+    role: "Backend Developer & Data Specialist",
+    contributions: [
+      "Database architecture and optimization",
+      "API development and integration",
+      "Traditional medicine data curation"
+    ],
+    motto: "Code is like humor. When you have to explain it, it's bad.",
+    color: "from-green-500/20 to-teal-500/20"
+  },
+  {
+    name: "Michael Walelign",
+    role: "Full Stack Developer & Feature Lead",
+    contributions: [
+      "Symptom checker and nutrition guide development",
+      "Health education content integration",
+      "Emergency contacts and remedies system"
+    ],
+    motto: "Innovation distinguishes between a leader and a follower.",
+    color: "from-orange-500/20 to-red-500/20"
+  }
+];
+
+const About = () => {
+  const { t } = useLanguage();
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navigation />
+      
+      <div className="container mx-auto px-4 py-12">
+        <div className="text-center mb-12 animate-fade-in">
+          <Users className="w-16 h-16 text-primary mx-auto mb-4" />
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+            {t('about.title')}
+          </h1>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            {t('about.subtitle')}
+          </p>
+        </div>
+
+        {/* Mission Statement */}
+        <Card className="p-8 mb-12 max-w-4xl mx-auto bg-gradient-card text-center">
+          <Heart className="w-12 h-12 text-primary mx-auto mb-4" />
+          <h2 className="text-2xl font-bold mb-4">{t('about.mission')}</h2>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            {t('about.missionText')}
+          </p>
+        </Card>
+
+        {/* Team Members */}
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold text-center mb-8 flex items-center justify-center gap-3">
+            <Code className="w-8 h-8 text-primary" />
+            {t('about.team')}
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {teamMembers.map((member, index) => (
+              <Card 
+                key={index} 
+                className="p-6 bg-gradient-card hover:shadow-elevated transition-all duration-300 animate-fade-in"
+                style={{ animationDelay: `${index * 100}ms` }}
+              >
+                {/* Photo Circle */}
+                <div className="flex justify-center mb-6">
+                  <div className={`w-32 h-32 rounded-full bg-gradient-to-br ${member.color} flex items-center justify-center border-4 border-border shadow-lg`}>
+                    <span className="text-4xl font-bold text-foreground">
+                      {member.name.split(' ').map(n => n[0]).join('')}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Name and Role */}
+                <div className="text-center mb-4">
+                  <h3 className="text-2xl font-bold mb-2">{member.name}</h3>
+                  <p className="text-primary font-semibold">{member.role}</p>
+                </div>
+
+                {/* Contributions */}
+                <div className="mb-6">
+                  <h4 className="text-sm font-semibold mb-3 flex items-center gap-2">
+                    <Lightbulb className="w-4 h-4 text-primary" />
+                    {t('about.contributions')}
+                  </h4>
+                  <ul className="space-y-2">
+                    {member.contributions.map((contribution, i) => (
+                      <li key={i} className="text-sm text-muted-foreground flex gap-2">
+                        <span className="text-primary">•</span>
+                        <span>{contribution}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Motto */}
+                <div className="pt-4 border-t border-border">
+                  <p className="text-sm italic text-muted-foreground text-center">
+                    "{member.motto}"
+                  </p>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* Project Info */}
+        <Card className="p-8 mt-12 max-w-4xl mx-auto bg-gradient-card text-center">
+          <h2 className="text-2xl font-bold mb-4">{t('about.projectInfo')}</h2>
+          <p className="text-muted-foreground leading-relaxed mb-4">
+            {t('about.projectInfoText')}
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 text-sm">
+            <div className="flex items-center gap-2">
+              <Code className="w-4 h-4 text-primary" />
+              <span>Built with React & TypeScript</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Heart className="w-4 h-4 text-primary" />
+              <span>Made in Ethiopia</span>
+            </div>
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+};
+
+export default About;

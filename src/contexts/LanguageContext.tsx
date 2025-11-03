@@ -17,6 +17,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.home': 'Home',
     'nav.symptomChecker': 'Symptom Checker',
     'nav.remedies': 'Remedies',
+    'nav.about': 'About Us',
     
     // Hero
     'hero.subtitle': 'AI-Powered Ethiopian Health Platform',
@@ -99,12 +100,21 @@ const translations: Record<Language, Record<string, string>> = {
     'emergency.alert': 'Emergency Alert',
     'emergency.alertText': 'In case of life-threatening emergency, call 907 or 939 immediately',
     'emergency.noResults': 'No contacts found matching your search.',
+    'about.title': 'About Us',
+    'about.subtitle': 'Meet the team behind Ethiopian Health Companion',
+    'about.mission': 'Our Mission',
+    'about.missionText': 'To make traditional Ethiopian medicine and modern healthcare accessible to everyone through innovative technology. We believe in preserving cultural heritage while embracing the future of digital health.',
+    'about.team': 'Meet Our Team',
+    'about.contributions': 'Key Contributions',
+    'about.projectInfo': 'About This Project',
+    'about.projectInfoText': 'Ethiopian Health Companion is a comprehensive health platform that combines traditional Ethiopian remedies with modern health information, making it accessible in multiple Ethiopian languages.',
   },
   am: {
     // Navigation - Amharic
     'nav.home': 'ዋና ገጽ',
     'nav.symptomChecker': 'የምልክት መመርመሪያ',
     'nav.remedies': 'የባህላዊ መድኃኒቶች',
+    'nav.about': 'ስለ እኛ',
     
     // Hero
     'hero.subtitle': 'በ AI የሚደገፍ የኢትዮጵያ ጤና መድረክ',
@@ -187,12 +197,21 @@ const translations: Record<Language, Record<string, string>> = {
     'emergency.alert': 'የአደጋ ማስጠንቀቂያ',
     'emergency.alertText': 'በህይወት አደገኛ ሁኔታ ውስጥ፣ 907 ወይም 939 በአስቸኳይ ይደውሉ',
     'emergency.noResults': 'ከፍለጋዎ ጋር የሚዛመድ እውቂያ አልተገኘም።',
+    'about.title': 'ስለ እኛ',
+    'about.subtitle': 'የኢትዮጵያ ጤና ባልደረባን ከስራው ጀርባ ያለውን ቡድን ይወቁ',
+    'about.mission': 'የእኛ ተልዕኮ',
+    'about.missionText': 'ባህላዊ የኢትዮጵያ ሕክምና እና ዘመናዊ የጤና አገልግሎትን በፈጠራ ቴክኖሎጂ በኩል ለሁሉም ተደራሽ ለማድረግ። የባህል ቅርሶችን በመጠበቅ የዲጂታል ጤና ወደፊትን በመቀበል እናምናለን።',
+    'about.team': 'የእኛን ቡድን ይወቁ',
+    'about.contributions': 'ዋና አስተዋጽዖዎች',
+    'about.projectInfo': 'ስለዚህ ፕሮጀክት',
+    'about.projectInfoText': 'የኢትዮጵያ ጤና ባልደረባ ባህላዊ የኢትዮጵያ መድሃኒቶችን ከዘመናዊ የጤና መረጃ ጋር የሚያጣምር አጠቃላይ የጤና መድረክ ሲሆን በብዙ የኢትዮጵያ ቋንቋዎች ተደራሽ ያደርገዋል።',
   },
   om: {
     // Navigation - Oromo
     'nav.home': 'Mana',
     'nav.symptomChecker': 'Mallattoo Sakatta\'aa',
     'nav.remedies': 'Qoricha Aadaa',
+    'nav.about': 'Waa\'ee Keenya',
     
     // Hero
     'hero.subtitle': 'Waltajjii Fayyaa Itoophiyaa AI tiin Deeggaramu',
@@ -275,12 +294,21 @@ const translations: Record<Language, Record<string, string>> = {
     'emergency.alert': 'Akeekkachiisa Balaa',
     'emergency.alertText': 'Yoo balaan lubbuu namaa balleessu mudatee, 907 ykn 939 dafanii bilbilaa',
     'emergency.noResults': 'Quunnamaan barbaacha keessaniin walmadu hin argamne.',
+    'about.title': 'Waa\'ee Keenya',
+    'about.subtitle': 'Garee Ethiopian Health Companion jedhamuun beekamaa ta\'e waliin beektaa',
+    'about.mission': 'Ergama Keenya',
+    'about.missionText': 'Qoricha aadaa Itoophiyaatii fi tajaajila fayyaa ammayyaa teknooloojii kalaqaan karaa hundumaa dhaqqabsiisuu. Aadaa kunuunsuu fi egeree fayyaa dijitaalaa fudhachuu amanna.',
+    'about.team': 'Garee Keenya Beektaa',
+    'about.contributions': 'Gumaacha Ijoo',
+    'about.projectInfo': 'Waa\'ee Pirojektii Kanaa',
+    'about.projectInfoText': 'Ethiopian Health Companion waltajjii fayyaa guutuu qoricha aadaa Itoophiyaa fi odeeffannoo fayyaa ammayyaa waliin makuun afaan Itoophiyaa hedduudhaan dhaqqabsiisu dha.',
   },
   ti: {
     // Navigation - Tigrigna
     'nav.home': 'ገጽ ህይወት',
     'nav.symptomChecker': 'መርመራ ምልክታት',
     'nav.remedies': 'ባህላዊ መድሃኒታት',
+    'nav.about': 'ብዛዕባና',
     
     // Hero
     'hero.subtitle': 'ብ AI ዝድገፍ መድረኽ ጥዕና ኢትዮጵያ',
@@ -363,6 +391,14 @@ const translations: Record<Language, Record<string, string>> = {
     'emergency.alert': 'መጠንቀቕታ ህጹጽ',
     'emergency.alertText': 'ህይወት ዝሓትር ህጹጽ ኩነታት እንተሃልዩ፡ 907 ወይ 939 ብቕልጡፍ ደውል',
     'emergency.noResults': 'ምስ መድለይኻ ዝሰማማዕ ርክብ የለን።',
+    'about.title': 'ብዛዕባና',
+    'about.subtitle': 'ካብ ሓላፍነት Ethiopian Health Companion ዘሎ ጉጅለ ተዓዘብ',
+    'about.mission': 'ተልእኾና',
+    'about.missionText': 'ባህላዊ ናይ ኢትዮጵያ ሕክምና ከምኡውን ዘመናዊ ናይ ጥዕና ኣገልግሎት ብፈጠራ ቴክኖሎጂ ንኹሉ ሰብ ክትረኽቦ ምግባር። ባህላዊ ውርሻ እናሓለንና ወደፊት ናይ ዲጂታል ጥዕና ንቕበል።',
+    'about.team': 'ጉጅለና ተዓዘብ',
+    'about.contributions': 'ቁልፊ ኣበርክቶታት',
+    'about.projectInfo': 'ብዛዕባ እዚ ፕሮጀክት',
+    'about.projectInfoText': 'Ethiopian Health Companion ኩለመዳይ መድረኽ ጥዕና እዩ ባህላዊ ናይ ኢትዮጵያ መድሃኒታት ምስ ዘመናዊ ሓበሬታ ጥዕና ብምውህሃድ ብብዙሓት ናይ ኢትዮጵያ ቋንቋታት ክትረኽቦ ዝገብር።',
   }
 };
 

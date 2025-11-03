@@ -1,6 +1,6 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Home, Stethoscope, Leaf, BookOpen, Apple, Phone } from "lucide-react";
+import { Home, Stethoscope, Leaf, BookOpen, Apple, Phone, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const MobileNav = () => {
@@ -15,11 +15,12 @@ const MobileNav = () => {
     { path: '/nutrition', icon: Apple, label: 'Nutrition' },
     { path: '/education', icon: BookOpen, label: 'Education' },
     { path: '/emergency', icon: Phone, label: 'Emergency' },
+    { path: '/about', icon: Users, label: t('nav.about') },
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg border-t border-border/50 pb-safe">
-      <div className="grid grid-cols-6 gap-1 px-2 py-2">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg border-t border-border/50 pb-safe overflow-x-auto">
+      <div className="grid grid-cols-7 gap-1 px-2 py-2 min-w-max">
         {navItems.map((item) => {
           const isActive = location.pathname === item.path;
           const Icon = item.icon;
