@@ -113,3 +113,17 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+
+/* Mobile bottom navigation safe area */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Add bottom padding to pages on mobile for nav */
+@media (max-width: 768px) {
+  main, .min-h-screen {
+    padding-bottom: 5rem;
+  }
+}

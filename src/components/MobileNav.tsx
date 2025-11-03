@@ -1,0 +1,50 @@
+import { useNavigate, useLocation } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { Home, Stethoscope, Leaf, BookOpen, Apple, Phone } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const MobileNav = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { t } = useLanguage();
+
+  const navItems = [
+    { path: '/', icon: Home, label: t('nav.home') },
+    { path: '/symptom-checker', icon: Stethoscope, label: t('nav.symptomChecker') },
+    { path: '/remedies', icon: Leaf, label: t('nav.remedies') },
+    { path: '/nutrition', icon: Apple, label: 'Nutrition' },
+    { path: '/education', icon: BookOpen, label: 'Education' },
+    { path: '/emergency', icon: Phone, label: 'Emergency' },
+  ];
+
+  return (
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg border-t border-border/50 pb-safe">
+      <div className="grid grid-cols-6 gap-1 px-2 py-2">
+        {navItems.map((item) => {
+          const isActive = location.pathname === item.path;
+          const Icon = item.icon;
+          
+          return (
+            <button
+              key={item.path}
+              onClick={() => navigate(item.path)}
+              className={cn(
+                "flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-lg transition-all duration-200",
+                isActive 
+                  ? "bg-primary text-primary-foreground" 
+                  : "text-muted-foreground hover:text-foreground hover:bg-accent"
+              )}
+            >
+              <Icon className="w-5 h-5" />
+              <span className="text-[10px] font-medium truncate w-full text-center">
+                {item.label}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </nav>
+  );
+};
+
+export default MobileNav;

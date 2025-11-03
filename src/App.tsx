@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "./contexts/LanguageContext";
+import MobileNav from "./components/MobileNav";
 import Index from "./pages/Index";
 import SymptomChecker from "./pages/SymptomChecker";
 import Remedies from "./pages/Remedies";
@@ -31,6 +32,7 @@ const App = () => (
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <MobileNav />
         </BrowserRouter>
       </TooltipProvider>
     </LanguageProvider>
