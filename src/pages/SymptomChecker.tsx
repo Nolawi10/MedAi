@@ -59,18 +59,52 @@ const SymptomChecker = () => {
     setTimeout(() => {
       setResult({
         conditions: [
-          { name: "Common Cold", probability: "High", icon: "🤧" },
-          { name: "Seasonal Allergies", probability: "Medium", icon: "🌸" },
+          { name: "Common Cold", probability: "High", icon: "🤧", description: "Viral infection affecting nose and throat" },
+          { name: "Seasonal Allergies", probability: "Medium", icon: "🌸", description: "Immune response to environmental allergens" },
+          { name: "Flu", probability: "Low", icon: "🦠", description: "Respiratory illness caused by influenza virus" },
         ],
         recommendations: [
-          "Rest and stay hydrated",
-          "Consider traditional Ethiopian remedies like ginger tea",
-          "Monitor symptoms for 2-3 days"
+          "Get plenty of rest (7-9 hours of sleep)",
+          "Stay well hydrated (drink 8-10 glasses of water daily)",
+          "Monitor your temperature regularly",
+          "Avoid contact with others to prevent spread",
+          "Use a humidifier to ease breathing",
+          "Wash hands frequently with soap and water"
+        ],
+        foodsToEat: [
+          { name: "Ginger tea", benefit: "Reduces inflammation and soothes throat", icon: "🫖" },
+          { name: "Chicken soup with vegetables", benefit: "Provides hydration and nutrients", icon: "🍲" },
+          { name: "Citrus fruits (oranges, lemons)", benefit: "High in Vitamin C, boosts immunity", icon: "🍊" },
+          { name: "Honey", benefit: "Natural antibacterial, soothes cough", icon: "🍯" },
+          { name: "Garlic", benefit: "Antimicrobial properties", icon: "🧄" },
+          { name: "Fresh vegetables (especially greens)", benefit: "Rich in vitamins and minerals", icon: "🥬" }
+        ],
+        foodsToAvoid: [
+          { name: "Dairy products", reason: "May increase mucus production", icon: "🥛" },
+          { name: "Fried and oily foods", reason: "Harder to digest, may worsen symptoms", icon: "🍟" },
+          { name: "Sugary foods and drinks", reason: "Can suppress immune system", icon: "🍭" },
+          { name: "Cold beverages", reason: "May irritate throat", icon: "🧊" },
+          { name: "Alcohol", reason: "Dehydrates body, weakens immunity", icon: "🍺" }
         ],
         traditionalRemedies: [
-          "Eucalyptus steam inhalation",
-          "Fenugreek tea with honey",
-          "Garlic and ginger mixture"
+          { name: "Eucalyptus steam inhalation", method: "Add leaves to hot water, inhale for 10 minutes" },
+          { name: "Fenugreek tea with honey", method: "Steep 1 tsp seeds in hot water, add honey" },
+          { name: "Garlic and ginger mixture", method: "Crush and mix with honey, take 1 tsp twice daily" },
+          { name: "Lemon and honey in warm water", method: "Mix juice of half lemon with honey in warm water" }
+        ],
+        lifestyleRecommendations: [
+          "Practice gentle yoga or light stretching",
+          "Use saline nasal drops for congestion",
+          "Keep room temperature comfortable (not too hot or cold)",
+          "Avoid smoking and secondhand smoke",
+          "Take warm showers to ease congestion"
+        ],
+        whenToSeek: [
+          "Fever above 39°C (102°F) lasting more than 3 days",
+          "Difficulty breathing or chest pain",
+          "Symptoms persist beyond 10 days",
+          "Severe headache or stiff neck",
+          "Confusion or difficulty staying awake"
         ]
       });
       setIsAnalyzing(false);
@@ -196,17 +230,65 @@ const SymptomChecker = () => {
                 </div>
               </Card>
 
-              {/* Recommendations */}
+              {/* General Recommendations */}
               <Card className="p-6 bg-gradient-card">
                 <h2 className="text-2xl font-bold mb-4">{t('symptom.recommendations')}</h2>
-                <ul className="space-y-2">
+                <ul className="space-y-3">
                   {result.recommendations.map((rec: string, index: number) => (
-                    <li key={index} className="flex gap-3">
-                      <span className="text-primary">•</span>
+                    <li key={index} className="flex gap-3 p-3 bg-background rounded-lg border border-border">
+                      <span className="text-primary font-bold">✓</span>
                       <span>{rec}</span>
                     </li>
                   ))}
                 </ul>
+              </Card>
+
+              {/* Foods to Eat */}
+              <Card className="p-6 bg-gradient-card">
+                <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                  Recommended Foods
+                  <span className="text-2xl">🥗</span>
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {result.foodsToEat.map((food: any, index: number) => (
+                    <div 
+                      key={index}
+                      className="p-4 bg-background rounded-lg border border-border hover:border-primary transition-colors"
+                    >
+                      <div className="flex items-start gap-3">
+                        <span className="text-2xl">{food.icon}</span>
+                        <div>
+                          <h4 className="font-semibold mb-1">{food.name}</h4>
+                          <p className="text-sm text-muted-foreground">{food.benefit}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+
+              {/* Foods to Avoid */}
+              <Card className="p-6 bg-gradient-card">
+                <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                  Foods to Avoid
+                  <span className="text-2xl">⚠️</span>
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {result.foodsToAvoid.map((food: any, index: number) => (
+                    <div 
+                      key={index}
+                      className="p-4 bg-destructive/5 rounded-lg border border-destructive/20"
+                    >
+                      <div className="flex items-start gap-3">
+                        <span className="text-2xl">{food.icon}</span>
+                        <div>
+                          <h4 className="font-semibold mb-1">{food.name}</h4>
+                          <p className="text-sm text-muted-foreground">{food.reason}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </Card>
 
               {/* Traditional Remedies */}
@@ -216,15 +298,48 @@ const SymptomChecker = () => {
                   <span className="text-secondary">🌿</span>
                 </h2>
                 <div className="space-y-3">
-                  {result.traditionalRemedies.map((remedy: string, index: number) => (
+                  {result.traditionalRemedies.map((remedy: any, index: number) => (
                     <div 
                       key={index}
                       className="p-4 bg-background rounded-lg border border-border"
                     >
-                      {remedy}
+                      <h4 className="font-semibold mb-2">{remedy.name}</h4>
+                      <p className="text-sm text-muted-foreground italic">{remedy.method}</p>
                     </div>
                   ))}
                 </div>
+              </Card>
+
+              {/* Lifestyle Recommendations */}
+              <Card className="p-6 bg-gradient-card">
+                <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
+                  Lifestyle Tips
+                  <span className="text-2xl">💪</span>
+                </h2>
+                <ul className="space-y-2">
+                  {result.lifestyleRecommendations.map((tip: string, index: number) => (
+                    <li key={index} className="flex gap-3 p-3 bg-background rounded-lg border border-border">
+                      <span className="text-primary">→</span>
+                      <span>{tip}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+
+              {/* When to Seek Medical Help */}
+              <Card className="p-6 bg-destructive/10 border-destructive/30">
+                <h2 className="text-2xl font-bold mb-4 flex items-center gap-2 text-destructive">
+                  When to Seek Medical Help
+                  <span className="text-2xl">🏥</span>
+                </h2>
+                <ul className="space-y-2">
+                  {result.whenToSeek.map((warning: string, index: number) => (
+                    <li key={index} className="flex gap-3 p-3 bg-background rounded-lg border border-destructive/20">
+                      <span className="text-destructive font-bold">!</span>
+                      <span className="font-medium">{warning}</span>
+                    </li>
+                  ))}
+                </ul>
               </Card>
             </div>
           )}
