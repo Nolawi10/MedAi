@@ -12,9 +12,9 @@ const MobileNav = () => {
     { path: '/', icon: Home, label: t('nav.home') },
     { path: '/symptom-checker', icon: Stethoscope, label: t('nav.symptomChecker') },
     { path: '/remedies', icon: Leaf, label: t('nav.remedies') },
-    { path: '/nutrition', icon: Apple, label: 'Nutrition' },
-    { path: '/education', icon: BookOpen, label: 'Education' },
-    { path: '/emergency', icon: Phone, label: 'Emergency' },
+    { path: '/nutrition', icon: Apple, label: t('nav.nutrition') },
+    { path: '/education', icon: BookOpen, label: t('nav.education') },
+    { path: '/emergency', icon: Phone, label: t('nav.emergency') },
     { path: '/about', icon: Users, label: t('nav.about') },
   ];
 

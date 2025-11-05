@@ -17,6 +17,9 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.home': 'Home',
     'nav.symptomChecker': 'Symptom Checker',
     'nav.remedies': 'Remedies',
+    'nav.nutrition': 'Nutrition',
+    'nav.education': 'Education',
+    'nav.emergency': 'Emergency',
     'nav.about': 'About Us',
     
     // Hero
@@ -114,6 +117,9 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.home': 'ዋና ገጽ',
     'nav.symptomChecker': 'የምልክት መመርመሪያ',
     'nav.remedies': 'የባህላዊ መድኃኒቶች',
+    'nav.nutrition': 'የአመጋገብ መመሪያ',
+    'nav.education': 'የጤና ትምህርት',
+    'nav.emergency': 'የአደጋ ጊዜ',
     'nav.about': 'ስለ እኛ',
     
     // Hero
@@ -211,6 +217,9 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.home': 'Mana',
     'nav.symptomChecker': 'Mallattoo Sakatta\'aa',
     'nav.remedies': 'Qoricha Aadaa',
+    'nav.nutrition': 'Qajeelfama Nyaata',
+    'nav.education': 'Barnoota Fayyaa',
+    'nav.emergency': 'Yeroo Balaa',
     'nav.about': 'Waa\'ee Keenya',
     
     // Hero
@@ -308,6 +317,9 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.home': 'ገጽ ህይወት',
     'nav.symptomChecker': 'መርመራ ምልክታት',
     'nav.remedies': 'ባህላዊ መድሃኒታት',
+    'nav.nutrition': 'መምርሒ መግቢ',
+    'nav.education': 'ትምህርቲ ጥዕና',
+    'nav.emergency': 'ህጹጽ',
     'nav.about': 'ብዛዕባና',
     
     // Hero

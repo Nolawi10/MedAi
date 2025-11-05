@@ -49,21 +49,21 @@ const Navigation = () => {
               onClick={() => navigate('/nutrition')}
             >
               <Apple className="w-4 h-4" />
-              Nutrition
+              {t('nav.nutrition')}
             </Button>
             <Button 
               variant={isActive('/education') ? "default" : "ghost"}
               onClick={() => navigate('/education')}
             >
               <BookOpen className="w-4 h-4" />
-              Education
+              {t('nav.education')}
             </Button>
             <Button 
               variant={isActive('/emergency') ? "default" : "ghost"}
               onClick={() => navigate('/emergency')}
             >
               <Phone className="w-4 h-4" />
-              Emergency
+              {t('nav.emergency')}
             </Button>
             <Button 
               variant={isActive('/about') ? "default" : "ghost"}
