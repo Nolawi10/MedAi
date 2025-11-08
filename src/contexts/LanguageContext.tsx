@@ -21,6 +21,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.education': 'Education',
     'nav.emergency': 'Emergency',
     'nav.about': 'About Us',
+    'nav.getStarted': 'GET STARTED',
     
     // Hero
     'hero.subtitle': 'AI-Powered Ethiopian Health Platform',
@@ -111,6 +112,29 @@ const translations: Record<Language, Record<string, string>> = {
     'about.contributions': 'Key Contributions',
     'about.projectInfo': 'About This Project',
     'about.projectInfoText': 'Ethiopian Health Companion is a comprehensive health platform that combines traditional Ethiopian remedies with modern health information, making it accessible in multiple Ethiopian languages.',
+    
+    // Login
+    'login.title': 'Welcome Back',
+    'login.subtitle': 'Sign in to your account to continue',
+    'login.signupTitle': 'Create Account',
+    'login.signupSubtitle': 'Join MedAIእርሻ to get personalized health guidance',
+    'login.email': 'Email',
+    'login.emailPlaceholder': 'Enter your email',
+    'login.password': 'Password',
+    'login.passwordPlaceholder': 'Enter your password',
+    'login.confirmPassword': 'Confirm Password',
+    'login.confirmPasswordPlaceholder': 'Confirm your password',
+    'login.name': 'Full Name',
+    'login.namePlaceholder': 'Enter your full name',
+    'login.loginButton': 'Sign In',
+    'login.signupButton': 'Sign Up',
+    'login.noAccount': "Don't have an account? Sign up",
+    'login.hasAccount': 'Already have an account? Sign in',
+    'login.success': 'Success',
+    'login.error': 'Error',
+    'login.welcomeBack': 'Welcome back!',
+    'login.accountCreated': 'Account created successfully!',
+    'login.passwordMismatch': 'Passwords do not match',
   },
   am: {
     // Navigation - Amharic
@@ -121,6 +145,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.education': 'የጤና ትምህርት',
     'nav.emergency': 'የአደጋ ጊዜ',
     'nav.about': 'ስለ እኛ',
+    'nav.getStarted': 'ይጀምሩ',
     
     // Hero
     'hero.subtitle': 'በ AI የሚደገፍ የኢትዮጵያ ጤና መድረክ',
@@ -211,6 +236,29 @@ const translations: Record<Language, Record<string, string>> = {
     'about.contributions': 'ዋና አስተዋጽዖዎች',
     'about.projectInfo': 'ስለዚህ ፕሮጀክት',
     'about.projectInfoText': 'የኢትዮጵያ ጤና ባልደረባ ባህላዊ የኢትዮጵያ መድሃኒቶችን ከዘመናዊ የጤና መረጃ ጋር የሚያጣምር አጠቃላይ የጤና መድረክ ሲሆን በብዙ የኢትዮጵያ ቋንቋዎች ተደራሽ ያደርገዋል።',
+    
+    // Login
+    'login.title': 'እንኳን ደህና መጡ',
+    'login.subtitle': 'ለመቀጠል ወደ መለያዎ ይግቡ',
+    'login.signupTitle': 'መለያ ይፍጠሩ',
+    'login.signupSubtitle': 'ግላዊ የጤና መመሪያ ለማግኘት ወደ MedAIእርሻ ይቀላቀሉ',
+    'login.email': 'ኢሜይል',
+    'login.emailPlaceholder': 'ኢሜይልዎን ያስገቡ',
+    'login.password': 'የይለፍ ቃል',
+    'login.passwordPlaceholder': 'የይለፍ ቃልዎን ያስገቡ',
+    'login.confirmPassword': 'የይለፍ ቃል ያረጋግጡ',
+    'login.confirmPasswordPlaceholder': 'የይለፍ ቃልዎን ያረጋግጡ',
+    'login.name': 'ሙሉ ስም',
+    'login.namePlaceholder': 'ሙሉ ስምዎን ያስገቡ',
+    'login.loginButton': 'ግባ',
+    'login.signupButton': 'ተመዝገብ',
+    'login.noAccount': 'መለያ የለዎትም? ይመዝገቡ',
+    'login.hasAccount': 'መለያ አለዎት? ይግቡ',
+    'login.success': 'ተሳክቷል',
+    'login.error': 'ስህተት',
+    'login.welcomeBack': 'እንኳን በደህና መጡ!',
+    'login.accountCreated': 'መለያ በተሳካ ሁኔታ ተፈጥሯል!',
+    'login.passwordMismatch': 'የይለፍ ቃሎች አይዛመዱም',
   },
   om: {
     // Navigation - Oromo
@@ -221,6 +269,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.education': 'Barnoota Fayyaa',
     'nav.emergency': 'Yeroo Balaa',
     'nav.about': 'Waa\'ee Keenya',
+    'nav.getStarted': 'JALQABI',
     
     // Hero
     'hero.subtitle': 'Waltajjii Fayyaa Itoophiyaa AI tiin Deeggaramu',
@@ -311,6 +360,29 @@ const translations: Record<Language, Record<string, string>> = {
     'about.contributions': 'Gumaacha Ijoo',
     'about.projectInfo': 'Waa\'ee Pirojektii Kanaa',
     'about.projectInfoText': 'Ethiopian Health Companion waltajjii fayyaa guutuu qoricha aadaa Itoophiyaa fi odeeffannoo fayyaa ammayyaa waliin makuun afaan Itoophiyaa hedduudhaan dhaqqabsiisu dha.',
+    
+    // Login
+    'login.title': 'Baga Dhuftan',
+    'login.subtitle': 'Itti fufuuf akkaawuntii keetti seeni',
+    'login.signupTitle': 'Akkaawuntii Uumi',
+    'login.signupSubtitle': 'Qajeelfama fayyaa dhuunfaa argachuuf MedAIእርሻ waliin makamaa',
+    'login.email': 'Imeelii',
+    'login.emailPlaceholder': 'Imeelii kee galchi',
+    'login.password': 'Jecha Icciitii',
+    'login.passwordPlaceholder': 'Jecha icciitii kee galchi',
+    'login.confirmPassword': 'Jecha Icciitii Mirkaneessi',
+    'login.confirmPasswordPlaceholder': 'Jecha icciitii kee mirkaneessi',
+    'login.name': 'Maqaa Guutuu',
+    'login.namePlaceholder': 'Maqaa guutuu kee galchi',
+    'login.loginButton': 'Seeni',
+    'login.signupButton': 'Galmaa\'i',
+    'login.noAccount': 'Akkaawuntii hin qabdu? Galmaa\'aa',
+    'login.hasAccount': 'Akkaawuntii qabdaa? Seeni',
+    'login.success': 'Milkaa\'ina',
+    'login.error': 'Dogoggora',
+    'login.welcomeBack': 'Baga deebitanii dhuftan!',
+    'login.accountCreated': 'Akkaawuntiin milkaa\'inaan uumameera!',
+    'login.passwordMismatch': 'Jecha icciitiin wal hin simne',
   },
   ti: {
     // Navigation - Tigrigna
@@ -321,6 +393,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.education': 'ትምህርቲ ጥዕና',
     'nav.emergency': 'ህጹጽ',
     'nav.about': 'ብዛዕባና',
+    'nav.getStarted': 'ጀምር',
     
     // Hero
     'hero.subtitle': 'ብ AI ዝድገፍ መድረኽ ጥዕና ኢትዮጵያ',
@@ -411,6 +484,29 @@ const translations: Record<Language, Record<string, string>> = {
     'about.contributions': 'ቁልፊ ኣበርክቶታት',
     'about.projectInfo': 'ብዛዕባ እዚ ፕሮጀክት',
     'about.projectInfoText': 'Ethiopian Health Companion ኩለመዳይ መድረኽ ጥዕና እዩ ባህላዊ ናይ ኢትዮጵያ መድሃኒታት ምስ ዘመናዊ ሓበሬታ ጥዕና ብምውህሃድ ብብዙሓት ናይ ኢትዮጵያ ቋንቋታት ክትረኽቦ ዝገብር።',
+    
+    // Login
+    'login.title': 'እንቋዕ ደሓን መፃእካ',
+    'login.subtitle': 'ንምቕፃል ናብ መለለዪካ ኣትው',
+    'login.signupTitle': 'መለለዪ ፍጠር',
+    'login.signupSubtitle': 'ውልቃዊ መምርሒ ጥዕና ንምርካብ ናብ MedAIእርሻ ተጸምበር',
+    'login.email': 'ኢመይል',
+    'login.emailPlaceholder': 'ኢመይልካ ኣእቱው',
+    'login.password': 'መሕለፊ ቃል',
+    'login.passwordPlaceholder': 'መሕለፊ ቃልካ ኣእቱው',
+    'login.confirmPassword': 'መሕለፊ ቃል ኣረጋግፅ',
+    'login.confirmPasswordPlaceholder': 'መሕለፊ ቃልካ ኣረጋግፅ',
+    'login.name': 'ምሉእ ስም',
+    'login.namePlaceholder': 'ምሉእ ስምካ ኣእቱው',
+    'login.loginButton': 'ኣትው',
+    'login.signupButton': 'ተመዝገብ',
+    'login.noAccount': 'መለለዪ የብልካን? ተመዝገብ',
+    'login.hasAccount': 'መለለዪ ኣሎካ? ኣትው',
+    'login.success': 'ዓወት',
+    'login.error': 'ጌጋ',
+    'login.welcomeBack': 'እንቋዕ ተመለስካ!',
+    'login.accountCreated': 'መለለዪ ብዓወት ተፈጢሩ!',
+    'login.passwordMismatch': 'መሕለፊ ቃላት ኣይተዳለዉን',
   }
 };
 

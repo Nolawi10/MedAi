@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router-dom";
 import LanguageSelector from "./LanguageSelector";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Home, Stethoscope, Leaf, BookOpen, Apple, Phone, Users } from "lucide-react";
+import { Home, Stethoscope, Leaf, BookOpen, Apple, Phone, Users, LogIn } from "lucide-react";
 
 const Navigation = () => {
   const navigate = useNavigate();
@@ -12,69 +12,91 @@ const Navigation = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-lg border-b border-border/50">
-      <div className="container mx-auto px-4 py-3 md:py-4">
-        <div className="flex items-center justify-between">
-          <button 
-            onClick={() => navigate('/')}
-            className="text-2xl font-bold flex items-center gap-2 hover:opacity-80 transition-opacity"
-          >
-            MedAI<span className="text-primary">እርሻ</span>
-          </button>
-
-          <div className="hidden md:flex items-center gap-2">
-            <Button 
-              variant={isActive('/') ? "default" : "ghost"}
+    <nav className="fixed top-4 left-0 right-0 z-50 px-4">
+      <div className="container mx-auto">
+        <div className="bg-primary/95 backdrop-blur-lg rounded-full px-6 py-3 shadow-elevated">
+          <div className="flex items-center justify-between">
+            <button 
               onClick={() => navigate('/')}
+              className="text-xl font-bold flex items-center gap-2 hover:opacity-80 transition-opacity text-primary-foreground"
             >
-              <Home className="w-4 h-4" />
-              {t('nav.home')}
-            </Button>
-            <Button 
-              variant={isActive('/symptom-checker') ? "default" : "ghost"}
-              onClick={() => navigate('/symptom-checker')}
-            >
-              <Stethoscope className="w-4 h-4" />
-              {t('nav.symptomChecker')}
-            </Button>
-            <Button 
-              variant={isActive('/remedies') ? "default" : "ghost"}
-              onClick={() => navigate('/remedies')}
-            >
-              <Leaf className="w-4 h-4" />
-              {t('nav.remedies')}
-            </Button>
-            <Button 
-              variant={isActive('/nutrition') ? "default" : "ghost"}
-              onClick={() => navigate('/nutrition')}
-            >
-              <Apple className="w-4 h-4" />
-              {t('nav.nutrition')}
-            </Button>
-            <Button 
-              variant={isActive('/education') ? "default" : "ghost"}
-              onClick={() => navigate('/education')}
-            >
-              <BookOpen className="w-4 h-4" />
-              {t('nav.education')}
-            </Button>
-            <Button 
-              variant={isActive('/emergency') ? "default" : "ghost"}
-              onClick={() => navigate('/emergency')}
-            >
-              <Phone className="w-4 h-4" />
-              {t('nav.emergency')}
-            </Button>
-            <Button 
-              variant={isActive('/about') ? "default" : "ghost"}
-              onClick={() => navigate('/about')}
-            >
-              <Users className="w-4 h-4" />
-              {t('nav.about')}
-            </Button>
-          </div>
+              <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                <Leaf className="w-5 h-5 text-primary" />
+              </div>
+              MedAI<span className="text-secondary">እርሻ</span>
+            </button>
 
-          <LanguageSelector />
+            <div className="hidden md:flex items-center gap-1">
+              <Button 
+                variant={isActive('/') ? "secondary" : "ghost"}
+                onClick={() => navigate('/')}
+                className={isActive('/') ? "" : "text-primary-foreground hover:text-primary-foreground hover:bg-primary-foreground/10"}
+                size="sm"
+              >
+                {t('nav.home')}
+              </Button>
+              <Button 
+                variant={isActive('/symptom-checker') ? "secondary" : "ghost"}
+                onClick={() => navigate('/symptom-checker')}
+                className={isActive('/symptom-checker') ? "" : "text-primary-foreground hover:text-primary-foreground hover:bg-primary-foreground/10"}
+                size="sm"
+              >
+                {t('nav.symptomChecker')}
+              </Button>
+              <Button 
+                variant={isActive('/remedies') ? "secondary" : "ghost"}
+                onClick={() => navigate('/remedies')}
+                className={isActive('/remedies') ? "" : "text-primary-foreground hover:text-primary-foreground hover:bg-primary-foreground/10"}
+                size="sm"
+              >
+                {t('nav.remedies')}
+              </Button>
+              <Button 
+                variant={isActive('/nutrition') ? "secondary" : "ghost"}
+                onClick={() => navigate('/nutrition')}
+                className={isActive('/nutrition') ? "" : "text-primary-foreground hover:text-primary-foreground hover:bg-primary-foreground/10"}
+                size="sm"
+              >
+                {t('nav.nutrition')}
+              </Button>
+              <Button 
+                variant={isActive('/education') ? "secondary" : "ghost"}
+                onClick={() => navigate('/education')}
+                className={isActive('/education') ? "" : "text-primary-foreground hover:text-primary-foreground hover:bg-primary-foreground/10"}
+                size="sm"
+              >
+                {t('nav.education')}
+              </Button>
+              <Button 
+                variant={isActive('/emergency') ? "secondary" : "ghost"}
+                onClick={() => navigate('/emergency')}
+                className={isActive('/emergency') ? "" : "text-primary-foreground hover:text-primary-foreground hover:bg-primary-foreground/10"}
+                size="sm"
+              >
+                {t('nav.emergency')}
+              </Button>
+              <Button 
+                variant={isActive('/about') ? "secondary" : "ghost"}
+                onClick={() => navigate('/about')}
+                className={isActive('/about') ? "" : "text-primary-foreground hover:text-primary-foreground hover:bg-primary-foreground/10"}
+                size="sm"
+              >
+                {t('nav.about')}
+              </Button>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <LanguageSelector />
+              <Button 
+                onClick={() => navigate('/login')}
+                className="bg-cyan-500 hover:bg-cyan-600 text-white rounded-full px-6"
+                size="sm"
+              >
+                <LogIn className="w-4 h-4 md:hidden" />
+                <span className="hidden md:inline">{t('nav.getStarted')}</span>
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </nav>

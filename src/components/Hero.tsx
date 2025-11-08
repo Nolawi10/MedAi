@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
-import heroImage from "@/assets/hero-medicine.jpg";
+import heroImage from "@/assets/green-leaves-bg.jpg";
 import { Stethoscope, Brain, Languages } from "lucide-react";
 
 const Hero = () => {
@@ -9,12 +9,12 @@ const Hero = () => {
   const { t } = useLanguage();
 
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+    <section className="relative min-h-screen flex items-center overflow-hidden pt-24">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
           src={heroImage} 
-          alt="Ethiopian traditional medicine" 
+          alt="Green plant leaves background" 
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/85 to-background/70" />
