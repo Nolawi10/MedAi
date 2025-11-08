@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { Leaf, Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import heroImage from "@/assets/green-leaves-bg.jpg";
@@ -13,6 +14,7 @@ const Login = () => {
   const navigate = useNavigate();
   const { t } = useLanguage();
   const { toast } = useToast();
+  const { login } = useAuth();
   const [isLogin, setIsLogin] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
@@ -32,7 +34,9 @@ const Login = () => {
       return;
     }
 
-    // Mock authentication
+    // Perform login
+    login(email, name || email.split('@')[0]);
+    
     toast({
       title: t('login.success'),
       description: isLogin ? t('login.welcomeBack') : t('login.accountCreated'),

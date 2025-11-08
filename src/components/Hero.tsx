@@ -1,12 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useAuth } from "@/contexts/AuthContext";
 import heroImage from "@/assets/green-leaves-bg.jpg";
-import { Stethoscope, Brain, Languages } from "lucide-react";
+import { Stethoscope, Brain, Languages, ArrowRight } from "lucide-react";
 
 const Hero = () => {
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const { isAuthenticated } = useAuth();
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden pt-24">
@@ -39,24 +41,38 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-wrap gap-4 mb-12">
-            <Button 
-              variant="hero" 
-              size="lg"
-              onClick={() => navigate('/symptom-checker')}
-              className="text-lg"
-            >
-              <Brain className="w-5 h-5" />
-              {t('hero.checkSymptoms')}
-            </Button>
-            <Button 
-              variant="secondary" 
-              size="lg"
-              onClick={() => navigate('/remedies')}
-              className="text-lg"
-            >
-              <Stethoscope className="w-5 h-5" />
-              {t('hero.exploreRemedies')}
-            </Button>
+            {isAuthenticated ? (
+              <>
+                <Button 
+                  variant="hero" 
+                  size="lg"
+                  onClick={() => navigate('/symptom-checker')}
+                  className="text-lg"
+                >
+                  <Brain className="w-5 h-5" />
+                  {t('hero.checkSymptoms')}
+                </Button>
+                <Button 
+                  variant="secondary" 
+                  size="lg"
+                  onClick={() => navigate('/remedies')}
+                  className="text-lg"
+                >
+                  <Stethoscope className="w-5 h-5" />
+                  {t('hero.exploreRemedies')}
+                </Button>
+              </>
+            ) : (
+              <Button 
+                variant="hero" 
+                size="lg"
+                onClick={() => navigate('/login')}
+                className="text-lg px-8"
+              >
+                {t('nav.getStarted')}
+                <ArrowRight className="w-5 h-5" />
+              </Button>
+            )}
           </div>
 
           {/* Quick Stats */}

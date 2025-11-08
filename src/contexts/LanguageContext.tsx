@@ -22,6 +22,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.emergency': 'Emergency',
     'nav.about': 'About Us',
     'nav.getStarted': 'GET STARTED',
+    'nav.logout': 'Logout',
     
     // Hero
     'hero.subtitle': 'AI-Powered Ethiopian Health Platform',
@@ -146,6 +147,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.emergency': 'የአደጋ ጊዜ',
     'nav.about': 'ስለ እኛ',
     'nav.getStarted': 'ይጀምሩ',
+    'nav.logout': 'ውጣ',
     
     // Hero
     'hero.subtitle': 'በ AI የሚደገፍ የኢትዮጵያ ጤና መድረክ',
@@ -270,6 +272,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.emergency': 'Yeroo Balaa',
     'nav.about': 'Waa\'ee Keenya',
     'nav.getStarted': 'JALQABI',
+    'nav.logout': 'Ba\'i',
     
     // Hero
     'hero.subtitle': 'Waltajjii Fayyaa Itoophiyaa AI tiin Deeggaramu',
@@ -394,6 +397,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.emergency': 'ህጹጽ',
     'nav.about': 'ብዛዕባና',
     'nav.getStarted': 'ጀምር',
+    'nav.logout': 'ውጻእ',
     
     // Hero
     'hero.subtitle': 'ብ AI ዝድገፍ መድረኽ ጥዕና ኢትዮጵያ',
