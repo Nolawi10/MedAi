@@ -53,10 +53,27 @@ const translations: Record<Language, Record<string, string>> = {
     'features.voice.title': 'Voice Interaction',
     'features.voice.desc': 'Speak naturally in your language instead of typing for easier access.',
     
+    // Stats
+    'stats.availability': 'Available',
+    'stats.remedies': 'Remedies',
+    'stats.languages': 'Languages',
+    'stats.powered': 'Powered',
+    
+    // How It Works
+    'howItWorks.title': 'How It Works',
+    'howItWorks.subtitle': 'Get personalized health guidance in three simple steps',
+    'howItWorks.step1Title': 'Describe Symptoms',
+    'howItWorks.step1Desc': 'Tell us what you\'re experiencing in your own language. Our AI understands Amharic, Oromo, and Tigrigna.',
+    'howItWorks.step2Title': 'Get AI Analysis',
+    'howItWorks.step2Desc': 'Our advanced AI analyzes your symptoms and matches them with both traditional remedies and modern medical knowledge.',
+    'howItWorks.step3Title': 'Receive Guidance',
+    'howItWorks.step3Desc': 'Get personalized recommendations including traditional Ethiopian remedies, nutrition advice, and when to seek medical help.',
+    
     // Mission
-    'mission.title': 'Preserving Wisdom, Empowering Health',
-    'mission.p1': 'MedAIእርሻ bridges the gap between ancient Ethiopian healing knowledge and cutting-edge artificial intelligence technology. We\'re committed to making healthcare accessible to everyone, in their own language, while honoring traditional medical practices that have served communities for generations.',
-    'mission.p2': 'Our platform combines AI diagnosis, traditional remedies, telehealth services, and cultural sensitivity to provide holistic healthcare solutions tailored for Ethiopian communities.',
+    'mission.title': 'Our Mission',
+    'mission.tag': 'Why We Exist',
+    'mission.p1': 'We\'re bridging the gap between traditional Ethiopian medicine and modern technology. Our AI-powered platform provides instant health guidance in your native language, making healthcare accessible to everyone.',
+    'mission.p2': 'Whether you\'re in a remote village or a bustling city, HealthHub puts expert health knowledge at your fingertips, respecting and integrating time-tested traditional remedies with modern medical insights.',
     
     // CTA
     'cta.title': 'Ready to Experience the Future of Healthcare?',
@@ -64,8 +81,11 @@ const translations: Record<Language, Record<string, string>> = {
     'cta.comingSoon': 'Coming soon to mobile and web platforms',
     
     // Footer
-    'footer.tagline': 'Bridging Traditional Wisdom with Modern Technology',
-    'footer.copyright': 'Empowering Ethiopian healthcare through AI and tradition.',
+    'footer.tagline': 'Bridging traditional wisdom with modern healthcare technology. Accessible health guidance for all Ethiopians.',
+    'footer.copyright': 'All rights reserved.',
+    'footer.quickLinks': 'Quick Links',
+    'footer.contact': 'Contact',
+    'footer.contactText': 'Need help? We\'re here to assist you with your health journey.',
     
     // Symptom Checker
     'symptom.title': 'AI Symptom Checker',
@@ -178,10 +198,27 @@ const translations: Record<Language, Record<string, string>> = {
     'features.voice.title': 'የድምጽ መስተጋብር',
     'features.voice.desc': 'ለቀላል መዳረሻ ከመተየብ ይልቅ በቋንቋዎ በተፈጥሮ ይናገሩ።',
     
+    // Stats
+    'stats.availability': 'ሁሌም ይገኛል',
+    'stats.remedies': 'መድሃኒቶች',
+    'stats.languages': 'ቋንቋዎች',
+    'stats.powered': 'የሚንቀሳቀሰው',
+    
+    // How It Works
+    'howItWorks.title': 'እንዴት ይሰራል',
+    'howItWorks.subtitle': 'በሶስት ቀላል ደረጃዎች ግላዊ የጤና መመሪያ ያግኙ',
+    'howItWorks.step1Title': 'ምልክቶችን ይግለጹ',
+    'howItWorks.step1Desc': 'በራስዎ ቋንቋ ምን እየተሰማዎት እንዳለ ይንገሩን። AI ኣማርኛ፣ ኦሮምኛ እና ትግርኛ ይረዳል።',
+    'howItWorks.step2Title': 'የ AI ትንተና ያግኙ',
+    'howItWorks.step2Desc': 'የላቀ AI ምልክቶችዎን ይመረምራል እና ከባህላዊ መድሃኒቶች እና ከዘመናዊ የሕክምና እውቀት ጋር ያዛምዳል።',
+    'howItWorks.step3Title': 'መመሪያ ይቀበሉ',
+    'howItWorks.step3Desc': 'ባህላዊ የኢትዮጵያ መድሃኒቶችን፣ የአመጋገብ ምክሮችን እና መቼ የሕክምና እርዳታ መፈለግ እንዳለብዎት ጨምሮ ግላዊ ምክሮችን ያግኙ።',
+    
     // Mission
-    'mission.title': 'ጥበብን መጠበቅ፣ ጤናን ማበርከት',
-    'mission.p1': 'MedAIእርሻ በጥንታዊ የኢትዮጵያ የፈውስ እውቀት እና በዘመናዊ የሰው ሰራሽ የማሰብ ችሎታ ቴክኖሎጂ መካከል ያለውን ክፍተት ይድርከዋል። ለትውልዶች ማህበረሰቦችን ያገለገሉ ባህላዊ የሕክምና ልምዶችን እያከበርን የጤና እንክብካቤ ለሁሉም በራሱ ቋንቋ ተደራሽ እንዲሆን ቁርጠኛ ነን።',
-    'mission.p2': 'መድረካችን ለኢትዮጵያ ማህበረሰቦች የተበጀ አጠቃላይ የጤና እንክብካቤ መፍትሄዎችን ለማቅረብ የ AI ምርመራን፣ ባህላዊ መድኃኒቶችን፣ የቴሌሔልዝ አገልግሎቶችን እና ባህላዊ ስሜታዊነትን ያጣምራል።',
+    'mission.title': 'ተልእኮአችን',
+    'mission.tag': 'ለምን እንዳለን',
+    'mission.p1': 'በባህላዊ የኢትዮጵያ ሕክምና እና በዘመናዊ ቴክኖሎጂ መካከል ያለውን ክፍተት እየተወልን ነው። በ AI የሚሰራ መድረካችን በየትኛውም ቋንቋ ፈጣን የጤና መመሪያ ይሰጣል።',
+    'mission.p2': 'በሩቅ መንደር ወይም በተራራ ከተማ ውስጥ ቢሆኑም፣ HealthHub ባህላዊ መድሃኒቶችን በዘመናዊ የሕክምና እውቀት በማጣመር ስለጤና ያውቃል።',
     
     // CTA
     'cta.title': 'የወደፊቱን የጤና እንክብካቤ ለመለማመድ ዝግጁ ነዎት?',
@@ -189,8 +226,11 @@ const translations: Record<Language, Record<string, string>> = {
     'cta.comingSoon': 'ወደ ሞባይል እና ድር መድረኮች በቅርቡ እየመጣ ነው',
     
     // Footer
-    'footer.tagline': 'ባህላዊ ጥበብን ከዘመናዊ ቴክኖሎጂ ጋር ማገናኘት',
-    'footer.copyright': 'የኢትዮጵያ ጤና እንክብካቤን በ AI እና በባህል ማብቃት።',
+    'footer.tagline': 'ባህላዊ እውቀትን ከዘመናዊ ጤና አጠባበቅ ቴክኖሎጂ ጋር በማገናኘት። ለሁሉም ኢትዮጵያውያን ተደራሽ የጤና መመሪያ።',
+    'footer.copyright': 'መብቱ በህግ የተጠበቀ ነው።',
+    'footer.quickLinks': 'ፈጣን አገናኞች',
+    'footer.contact': 'ያግኙን',
+    'footer.contactText': 'እርዳታ ያስፈልግዎታል? በጤና ጉዞዎ ላይ እንዲረዳዎ እዚህ ነን።',
     
     // Symptom Checker
     'symptom.title': 'የ AI ምልክት መመርመሪያ',
@@ -303,10 +343,27 @@ const translations: Record<Language, Record<string, string>> = {
     'features.voice.title': 'Wal-qunnamtii Sagalee',
     'features.voice.desc': 'Argannoo salphaa argachuuf maxxansuu caalaa afaan keessaniin uumamaan dubbachuu.',
     
+    // Stats
+    'stats.availability': 'Yeroo hunda ni argama',
+    'stats.remedies': 'Qoricha',
+    'stats.languages': 'Afaanota',
+    'stats.powered': 'Kan socho\'u',
+    
+    // How It Works
+    'howItWorks.title': 'Akkamitti Hojjeta',
+    'howItWorks.subtitle': 'Tarkaanfii sadi salphaa keessatti qajeelfama fayyaa dhuunfaa argadhu',
+    'howItWorks.step1Title': 'Mallattoolee Ibsi',
+    'howItWorks.step1Desc': 'Afaan keessaniin maal akka isin mudatu nutti himaa. AI keenya Afaan Amaaraa, Afaan Oromoo fi Afaan Tigrinya ni hubata.',
+    'howItWorks.step2Title': 'Xiinxala AI Argadhu',
+    'howItWorks.step2Desc': 'AI keenya olaanaan mallattoolee keessan xiinxalee qoricha aadaa fi beekumsa fayyaa ammayyaa waliin ni wal-qabsiisa.',
+    'howItWorks.step3Title': 'Qajeelfama Fudhaa',
+    'howItWorks.step3Desc': 'Qoricha aadaa Itoophiyaa, gorsa nyaata fi yoom gargaarsa fayyaa barbaaduu akka qabdan dabalatee yaada dhuunfaa argadhaa.',
+    
     // Mission
-    'mission.title': 'Ogummaa Kunuunsuu, Fayyaa Humneessuu',
-    'mission.p1': 'MedAIእርሻ beekumsa fayyisuu durii Itoophiyaa fi teekinooloojii sammuu namtolchee ammayyaa gidduutti adda ba\'ii guutuudha. Fayyaa namoota hundaaf afaan ofii isaaniitiin argamaa akka ta\'u kan waadaa gale yoo ta\'u, shaakala ogeummaa aadaa dhaloota dhaloota tajaajile kabajaa.',
-    'mission.p2': 'Waltajjiin keenya sakatta\'aa AI, qoricha aadaa, tajaajila telemedicine, fi miira aadaa makuun furmaata kunuunsa fayyaa guutuu hawaasa Itoophiyaaf mijataa ta\'e kennaaf.',
+    'mission.title': 'Ergama Keenya',
+    'mission.tag': 'Maaliif Akka Jirru',
+    'mission.p1': 'Qormaata aadaa Itoophiyaa fi teeknooloojii ammayyaa gidduu jiru xumuruuf hojjechaa jirra. Waltajjiin keenya AI\'n hojjetu afaan keessan sagantaa fayyaa saffisaa ni kenna.',
+    'mission.p2': 'Gandaa fagoo yookaan magaalaa guddaa keessa ta\'us, HealthHub qoricha aadaa fi beekumsa fayyaa ammayyaa walitti makuun beekumsa fayyaa ni kenna.',
     
     // CTA
     'cta.title': 'Egeree Kunuunsa Fayyaa Muuxannoo Qopheessiteettaa?',
@@ -314,8 +371,11 @@ const translations: Record<Language, Record<string, string>> = {
     'cta.comingSoon': 'Waltajjii mobaayilaa fi web irratti dhiyoo ni dhufa',
     
     // Footer
-    'footer.tagline': 'Ogummaa Aadaa Teekinooloojii Ammayyaa waliin Walitti Fiduun',
-    'footer.copyright': 'Kunuunsa fayyaa Itoophiyaa AI fi aadaa tiin humneessuu.',
+    'footer.tagline': 'Beekumsa aadaa fi teeknooloojii kunuunsa fayyaa ammayyaa walitti fiduu. Qajeelfama fayyaa Itoophiyoota hundaaf dhaqqabamuu danda\'u.',
+    'footer.copyright': 'Mirga hunduu ni eegama.',
+    'footer.quickLinks': 'Geessituu Saffisaa',
+    'footer.contact': 'Nu Qunnamaa',
+    'footer.contactText': 'Gargaarsi ni barbaachisa? Imala fayyaa keessanitti isin gargaaruuf as jirra.',
     
     // Symptom Checker
     'symptom.title': 'Sakatta\'aa Mallattoo AI',
@@ -428,7 +488,29 @@ const translations: Record<Language, Record<string, string>> = {
     'features.voice.title': 'ርክብ ድምጺ',
     'features.voice.desc': 'ንቐሊል መእተዊ ካብ ምጽሓፍ ዝኸፍአ ብቋንቋኻ ብተፈጥሮ ተዛረብ።',
     
+    // Stats
+    'stats.availability': 'ኩሉ ግዜ ይርከብ',
+    'stats.remedies': 'መድሃኒታት',
+    'stats.languages': 'ቋንቋታት',
+    'stats.powered': 'ዝንቀሳቐስ',
+    
+    // How It Works
+    'howItWorks.title': 'ከመይ ይሰርሕ',
+    'howItWorks.subtitle': 'ብሰለስተ ቀሊል ደረጃታት ውልቃዊ መምርሒ ጥዕና ረኽቡ',
+    'howItWorks.step1Title': 'ምልክታት ግለጹ',
+    'howItWorks.step1Desc': 'ብቋንቋኹም እንታይ ከም ዝስምዓኩም ንገሩና። AI ታና ኣምሓርኛ፡ ኦሮምኛን ትግርኛን ይርዳእ።',
+    'howItWorks.step2Title': 'ትንተና AI ረኽቡ',
+    'howItWorks.step2Desc': 'ዝለዓለ AI ምልክታትኩም ይመርምርን ምስ ባህላዊ መድሃኒታትን ዘመናዊ ፍልጠት ሕክምናን የራኽቦ।',
+    'howItWorks.step3Title': 'መምርሒ ተቐበሉ',
+    'howItWorks.step3Desc': 'ባህላዊ መድሃኒታት ኢትዮጵያ፡ ምኽሪ መግቢን መኣዝ ሕክምና ክትደልዩ ከም ዘለኩምን ዝርዝር ውልቃዊ ምኽርታት ረኽቡ።',
+    
     // Mission
+    'mission.title': 'ተልእኮና',
+    'mission.tag': 'ስለምንታይ ንነብር',
+    'mission.p1': 'ኣብ መንጎ ባህላዊ ሕክምና ኢትዮጵያን ዘመናዊ ቴክኖሎጂን ዘሎ ክፍተት እነጽርን ኣሎና። ብ AI ዝሰርሕ መድረኽና ብቋንቋኹም ቅልጡፍ መምርሒ ጥዕና ይህብ።',
+    'mission.p2': 'ኣብ ርሑቕ ዓዲ ወይ ከተማ ኮይንኩም፡ HealthHub ባህላዊ መድሃኒታትን ዘመናዊ ፍልጠት ሕክምናን ብምውህሃድ ፍልጠት ጥዕና ይህብ።',
+    
+    // CTA
     'mission.title': 'ሓበሬታ ምዕቃብ፣ ጥዕና ምሕያል',
     'mission.p1': 'MedAIእርሻ ኣብ መንጎ ቀደም ዝበለ ፍልጠት ሕክምና ኢትዮጵያን ዘመናዊ ቴክኖሎጂ ስሉጥ ምኽርን ዝሃልወ ሕቝፍ የሙልእ። ንትውልድታት ንማሕበረሰባት ኣገልጊሉ ዘሎ ባህላዊ ልምድታት ሕክምና እናኣኽበርና ክንክን ጥዕና ንዅሉ ሰብ ብቋንቋኦም ተበጻሒ ንኸኸውን ቁሩጽ ሓሳብ ኣለና።',
     'mission.p2': 'መድረኽና ንማሕበረሰባት ኢትዮጵያ ዝተበጀ ምሉእ መፍትሒታት ክንክን ጥዕና ንምሃብ መርመራ AI፣ ባህላዊ መድሃኒታት፣ ኣገልግሎታት ቴለሄልዝን ባህላዊ ስምዒታዊነትን የወሃህድ።',
@@ -439,6 +521,11 @@ const translations: Record<Language, Record<string, string>> = {
     'cta.comingSoon': 'ናብ መድረኻት ሞባይልን ወብን ብቕልጡፍ የምጽእ',
     
     // Footer
+    'footer.tagline': 'ባህላዊ ፍልጠትን ዘመናዊ ቴክኖሎጂ ክንክን ጥዕናን ብምውህሃድ። ንኹሎም ኢትዮጵያውያን ተበጻሒ መምርሒ ጥዕና።',
+    'footer.copyright': 'መሰሉ ብሕጊ ዝተሓለወ እዩ።',
+    'footer.quickLinks': 'ቅልጡፍ ኣገናኢታት',
+    'footer.contact': 'ርኸቡና',
+    'footer.contactText': 'ሓገዝ የድልየኩም ድዩ? ኣብ ጉዕዞ ጥዕናኹም ክንሕግዘኩም ኣሎና።',
     'footer.tagline': 'ባህላዊ ሓበሬታ ምስ ዘመናዊ ቴክኖሎጂ ምውህሃድ',
     'footer.copyright': 'ክንክን ጥዕና ኢትዮጵያ ብ AI ን ባህልን ምሕያል።',
     

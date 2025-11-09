@@ -32,8 +32,8 @@ const Hero = () => {
             </span>
           </div>
           
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-            MedAI<span className="text-primary">እርሻ</span>
+          <h1 className="text-6xl md:text-8xl font-bold mb-6 leading-tight tracking-tight">
+            Health<span className="text-primary">Hub</span>
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">
