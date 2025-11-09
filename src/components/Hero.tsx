@@ -33,7 +33,7 @@ const Hero = () => {
           </div>
           
           <h1 className="text-6xl md:text-8xl font-bold mb-6 leading-tight tracking-tight">
-            Health<span className="text-primary">Hub</span>
+            Tena <span className="text-primary">Care</span>
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 leading-relaxed">

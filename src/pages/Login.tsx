@@ -1,21 +1,22 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
+import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext";
-import { Leaf, Mail, Lock, Eye, EyeOff } from "lucide-react";
+import { Mail, Lock, Eye, EyeOff, User } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import heroImage from "@/assets/green-leaves-bg.jpg";
+import loginBg from "@/assets/login-bg.jpg";
+import tenaLogo from "@/assets/tena-logo.png";
 
 const Login = () => {
   const navigate = useNavigate();
   const { t } = useLanguage();
   const { toast } = useToast();
   const { login } = useAuth();
-  const [isLogin, setIsLogin] = useState(true);
+  const [isSignup, setIsSignup] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -25,7 +26,7 @@ const Login = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!isLogin && password !== confirmPassword) {
+    if (isSignup && password !== confirmPassword) {
       toast({
         title: t('login.error'),
         description: t('login.passwordMismatch'),
@@ -39,7 +40,7 @@ const Login = () => {
     
     toast({
       title: t('login.success'),
-      description: isLogin ? t('login.welcomeBack') : t('login.accountCreated'),
+      description: isSignup ? t('login.accountCreated') : t('login.welcomeBack'),
     });
     
     // Navigate to home after successful login/signup
@@ -48,119 +49,126 @@ const Login = () => {
 
   return (
     <div className="min-h-screen relative flex items-center justify-center p-4">
-      {/* Background */}
+      {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img 
-          src={heroImage} 
-          alt="Green plant leaves background" 
+          src={loginBg} 
+          alt="Ethiopian landscape" 
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-background/90 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/60 via-primary/40 to-background/80 backdrop-blur-sm" />
       </div>
 
-      {/* Content */}
-      <Card className="w-full max-w-md z-10 shadow-elevated">
-        <CardHeader className="space-y-1">
-          <div className="flex items-center justify-center mb-4">
-            <div className="w-16 h-16 bg-primary rounded-full flex items-center justify-center">
-              <Leaf className="w-8 h-8 text-primary-foreground" />
-            </div>
-          </div>
-          <CardTitle className="text-2xl text-center">
-            {isLogin ? t('login.title') : t('login.signupTitle')}
-          </CardTitle>
-          <CardDescription className="text-center">
-            {isLogin ? t('login.subtitle') : t('login.signupSubtitle')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {!isLogin && (
-              <div className="space-y-2">
-                <Label htmlFor="name">{t('login.name')}</Label>
+      {/* Login Card */}
+      <Card className="relative z-10 w-full max-w-md p-8 bg-background/80 backdrop-blur-xl border-2 border-white/20 shadow-2xl">
+        {/* Logo */}
+        <div className="flex justify-center mb-6">
+          <img 
+            src={tenaLogo} 
+            alt="Tena Care Logo" 
+            className="w-24 h-24 object-contain"
+          />
+        </div>
+        
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold mb-2">
+            {isSignup ? t('login.signupTitle') : t('login.title')}
+          </h1>
+          <p className="text-muted-foreground">
+            {isSignup ? t('login.signupSubtitle') : t('login.subtitle')}
+          </p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {isSignup && (
+            <div className="space-y-2">
+              <Label htmlFor="name">{t('login.name')}</Label>
+              <div className="relative">
+                <User className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                 <Input
                   id="name"
                   type="text"
                   placeholder={t('login.namePlaceholder')}
+                  className="pl-10"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
                 />
               </div>
-            )}
-            
-            <div className="space-y-2">
-              <Label htmlFor="email">{t('login.email')}</Label>
-              <div className="relative">
-                <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder={t('login.emailPlaceholder')}
-                  className="pl-10"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </div>
             </div>
+          )}
+          
+          <div className="space-y-2">
+            <Label htmlFor="email">{t('login.email')}</Label>
+            <div className="relative">
+              <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+              <Input
+                id="email"
+                type="email"
+                placeholder={t('login.emailPlaceholder')}
+                className="pl-10"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+          </div>
 
+          <div className="space-y-2">
+            <Label htmlFor="password">{t('login.password')}</Label>
+            <div className="relative">
+              <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+              <Input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                placeholder={t('login.passwordPlaceholder')}
+                className="pl-10 pr-10"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-3 text-muted-foreground hover:text-foreground"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+          </div>
+
+          {isSignup && (
             <div className="space-y-2">
-              <Label htmlFor="password">{t('login.password')}</Label>
+              <Label htmlFor="confirmPassword">{t('login.confirmPassword')}</Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                 <Input
-                  id="password"
+                  id="confirmPassword"
                   type={showPassword ? "text" : "password"}
-                  placeholder={t('login.passwordPlaceholder')}
-                  className="pl-10 pr-10"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder={t('login.confirmPasswordPlaceholder')}
+                  className="pl-10"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
                   required
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-3 text-muted-foreground hover:text-foreground"
-                >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
               </div>
             </div>
+          )}
 
-            {!isLogin && (
-              <div className="space-y-2">
-                <Label htmlFor="confirmPassword">{t('login.confirmPassword')}</Label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    id="confirmPassword"
-                    type={showPassword ? "text" : "password"}
-                    placeholder={t('login.confirmPasswordPlaceholder')}
-                    className="pl-10"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    required
-                  />
-                </div>
-              </div>
-            )}
+          <Button type="submit" className="w-full" size="lg">
+            {isSignup ? t('login.signupButton') : t('login.loginButton')}
+          </Button>
 
-            <Button type="submit" className="w-full">
-              {isLogin ? t('login.loginButton') : t('login.signupButton')}
-            </Button>
-
-            <div className="text-center text-sm">
-              <button
-                type="button"
-                onClick={() => setIsLogin(!isLogin)}
-                className="text-primary hover:underline"
-              >
-                {isLogin ? t('login.noAccount') : t('login.hasAccount')}
-              </button>
-            </div>
-          </form>
-        </CardContent>
+          <div className="text-center text-sm">
+            <button
+              type="button"
+              onClick={() => setIsSignup(!isSignup)}
+              className="text-primary hover:underline font-medium"
+            >
+              {isSignup ? t('login.hasAccount') : t('login.noAccount')}
+            </button>
+          </div>
+        </form>
       </Card>
     </div>
   );

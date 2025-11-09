@@ -129,7 +129,7 @@ const Index = () => {
           <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-4 gap-8 mb-12">
               <div className="md:col-span-2">
-                <h3 className="text-2xl font-bold mb-4">HealthHub</h3>
+                <h3 className="text-2xl font-bold mb-4">Tena Care</h3>
                 <p className="text-muted-foreground mb-4 leading-relaxed">
                   {t('footer.tagline')}
                 </p>
@@ -158,7 +158,7 @@ const Index = () => {
             </div>
             
             <div className="pt-8 border-t border-border text-center text-muted-foreground">
-              <p>© 2025 HealthHub. {t('footer.copyright')}</p>
+              <p>© 2025 Tena Care. {t('footer.copyright')}</p>
             </div>
           </div>
         </div>
