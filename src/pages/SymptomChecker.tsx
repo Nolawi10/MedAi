@@ -5,8 +5,11 @@ import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import Navigation from "@/components/Navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Brain, Loader2, AlertCircle } from "lucide-react";
+import { Brain, Loader2, AlertCircle, Apple } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const symptomCategories = [
   {
@@ -30,10 +33,70 @@ const symptomCategories = [
 const SymptomChecker = () => {
   const [symptoms, setSymptoms] = useState("");
   const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([]);
+  const [weight, setWeight] = useState("");
+  const [height, setHeight] = useState("");
+  const [selectedDisease, setSelectedDisease] = useState("");
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [result, setResult] = useState<any>(null);
   const { toast } = useToast();
   const { t } = useLanguage();
+
+  const calculateBMI = (): string => {
+    if (!weight || !height) return "0";
+    const weightNum = parseFloat(weight);
+    const heightNum = parseFloat(height) / 100;
+    return (weightNum / (heightNum * heightNum)).toFixed(1);
+  };
+
+  const getBMICategory = (bmiStr: string) => {
+    const bmi = parseFloat(bmiStr);
+    if (bmi < 18.5) return "Underweight";
+    if (bmi < 25) return "Normal weight";
+    if (bmi < 30) return "Overweight";
+    return "Obese";
+  };
+
+  const getNutritionalPlan = () => {
+    const bmi = parseFloat(calculateBMI());
+    const plan: any = {
+      breakfast: [],
+      lunch: [],
+      dinner: [],
+      snacks: []
+    };
+
+    // Base plan based on BMI
+    if (bmi < 18.5) {
+      plan.breakfast = ["Fir-fir with extra butter", "Full fat milk", "Scrambled eggs", "Whole grain bread"];
+      plan.lunch = ["Doro wat with injera", "Red lentil stew (Misir wat)", "Rice with meat"];
+      plan.dinner = ["Tibs with injera", "Shiro with oil", "Pasta with meat sauce"];
+      plan.snacks = ["Nuts and dried fruits", "Avocado", "Full fat yogurt", "Peanut butter"];
+    } else if (bmi < 25) {
+      plan.breakfast = ["Oatmeal with fruits", "Boiled eggs", "Genfo", "Whole grain bread"];
+      plan.lunch = ["Injera with split peas", "Gomen with lean meat", "Chickpea stew"];
+      plan.dinner = ["Grilled fish or chicken", "Vegetable stew", "Teff injera"];
+      plan.snacks = ["Fresh fruits", "Popcorn", "Low-fat yogurt", "Carrots"];
+    } else {
+      plan.breakfast = ["Oatmeal with water", "Boiled egg whites", "Fresh fruits"];
+      plan.lunch = ["Salad with grilled chicken", "Vegetable soup", "Steamed vegetables"];
+      plan.dinner = ["Grilled fish", "Gomen (collard greens)", "Small portion injera"];
+      plan.snacks = ["Cucumber", "Tomatoes", "Green tea", "Watermelon"];
+    }
+
+    // Adjust based on disease
+    if (selectedDisease === "diabetes") {
+      plan.avoid = ["White bread", "Sugary drinks", "Processed foods", "White rice"];
+      plan.focus = ["High fiber foods", "Whole grains", "Lean proteins", "Green vegetables"];
+    } else if (selectedDisease === "hypertension") {
+      plan.avoid = ["Salty foods", "Processed meats", "Canned foods", "Fast food"];
+      plan.focus = ["Fresh fruits", "Vegetables", "Low-fat dairy", "Whole grains"];
+    } else if (selectedDisease === "heart") {
+      plan.avoid = ["Fried foods", "Red meat", "Full-fat dairy", "Trans fats"];
+      plan.focus = ["Fish", "Olive oil", "Nuts", "Legumes", "Fruits and vegetables"];
+    }
+
+    return plan;
+  };
 
   const toggleSymptom = (symptom: string) => {
     setSelectedSymptoms(prev =>
@@ -53,7 +116,20 @@ const SymptomChecker = () => {
       return;
     }
 
+    if (!weight || !height) {
+      toast({
+        title: "Missing Information",
+        description: "Please enter your weight and height for personalized recommendations",
+        variant: "destructive"
+      });
+      return;
+    }
+
     setIsAnalyzing(true);
+    
+    const bmiStr = calculateBMI();
+    const bmiCategory = getBMICategory(bmiStr);
+    const nutritionPlan = getNutritionalPlan();
     
     // Simulate AI analysis (will be connected to real AI later)
     setTimeout(() => {
@@ -105,7 +181,15 @@ const SymptomChecker = () => {
           "Symptoms persist beyond 10 days",
           "Severe headache or stiff neck",
           "Confusion or difficulty staying awake"
-        ]
+        ],
+        bmiInfo: {
+          bmi: bmiStr,
+          category: bmiCategory,
+          weight: weight,
+          height: height
+        },
+        nutritionPlan: nutritionPlan,
+        disease: selectedDisease
       });
       setIsAnalyzing(false);
     }, 2000);
@@ -129,6 +213,54 @@ const SymptomChecker = () => {
 
           <Card className="p-8 mb-8 bg-gradient-card shadow-elevated">
             <div className="space-y-6">
+              {/* Personal Information */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-muted/30 rounded-lg border border-border">
+                <div className="space-y-2">
+                  <Label htmlFor="weight">Weight (kg)</Label>
+                  <Input
+                    id="weight"
+                    type="number"
+                    placeholder="70"
+                    value={weight}
+                    onChange={(e) => setWeight(e.target.value)}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="height">Height (cm)</Label>
+                  <Input
+                    id="height"
+                    type="number"
+                    placeholder="170"
+                    value={height}
+                    onChange={(e) => setHeight(e.target.value)}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="disease">Existing Condition (Optional)</Label>
+                  <Select value={selectedDisease} onValueChange={setSelectedDisease}>
+                    <SelectTrigger id="disease">
+                      <SelectValue placeholder="Select..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="none">None</SelectItem>
+                      <SelectItem value="diabetes">Diabetes</SelectItem>
+                      <SelectItem value="hypertension">Hypertension</SelectItem>
+                      <SelectItem value="heart">Heart Disease</SelectItem>
+                      <SelectItem value="asthma">Asthma</SelectItem>
+                      <SelectItem value="kidney">Kidney Disease</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              {weight && height && parseFloat(calculateBMI()) > 0 && (
+                <div className="p-4 bg-primary/10 rounded-lg border border-primary/30">
+                  <p className="text-sm font-medium">
+                    Your BMI: <span className="text-lg font-bold text-primary">{calculateBMI()}</span> - {getBMICategory(calculateBMI())}
+                  </p>
+                </div>
+              )}
+
               <div>
                 <label className="block text-sm font-medium mb-2">
                   {t('symptom.label')}
@@ -325,6 +457,101 @@ const SymptomChecker = () => {
                   ))}
                 </ul>
               </Card>
+
+              {/* Personalized Nutrition Plan */}
+              {result.nutritionPlan && (
+                <Card className="p-6 bg-gradient-card">
+                  <div className="flex items-center gap-3 mb-6">
+                    <Apple className="w-8 h-8 text-primary" />
+                    <h2 className="text-2xl font-bold">Your Personalized Nutrition Plan</h2>
+                  </div>
+
+                  <div className="mb-4 p-4 bg-primary/10 rounded-lg border border-primary/30">
+                    <p className="text-sm">
+                      Based on your BMI of <strong className="text-primary">{result.bmiInfo.bmi}</strong> ({result.bmiInfo.category})
+                      {result.disease && result.disease !== "none" && (
+                        <span> and your <strong className="text-primary">{result.disease}</strong> condition</span>
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="grid gap-6 md:grid-cols-2">
+                    <div>
+                      <h3 className="font-semibold text-lg mb-3 text-primary">🌅 Breakfast</h3>
+                      <ul className="space-y-2">
+                        {result.nutritionPlan.breakfast.map((food: string, i: number) => (
+                          <li key={i} className="flex items-start gap-2 text-sm p-2 bg-background rounded border border-border">
+                            <span className="text-green-600 flex-shrink-0 mt-0.5">✓</span>
+                            <span>{food}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="font-semibold text-lg mb-3 text-primary">☀️ Lunch</h3>
+                      <ul className="space-y-2">
+                        {result.nutritionPlan.lunch.map((food: string, i: number) => (
+                          <li key={i} className="flex items-start gap-2 text-sm p-2 bg-background rounded border border-border">
+                            <span className="text-green-600 flex-shrink-0 mt-0.5">✓</span>
+                            <span>{food}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="font-semibold text-lg mb-3 text-primary">🌙 Dinner</h3>
+                      <ul className="space-y-2">
+                        {result.nutritionPlan.dinner.map((food: string, i: number) => (
+                          <li key={i} className="flex items-start gap-2 text-sm p-2 bg-background rounded border border-border">
+                            <span className="text-green-600 flex-shrink-0 mt-0.5">✓</span>
+                            <span>{food}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div>
+                      <h3 className="font-semibold text-lg mb-3 text-primary">🍎 Snacks</h3>
+                      <ul className="space-y-2">
+                        {result.nutritionPlan.snacks.map((food: string, i: number) => (
+                          <li key={i} className="flex items-start gap-2 text-sm p-2 bg-background rounded border border-border">
+                            <span className="text-green-600 flex-shrink-0 mt-0.5">✓</span>
+                            <span>{food}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {result.nutritionPlan.focus && (
+                    <div className="mt-6 p-4 bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-green-900 dark:text-green-100">✅ Focus On:</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {result.nutritionPlan.focus.map((item: string, i: number) => (
+                          <span key={i} className="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 rounded-full text-sm">
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {result.nutritionPlan.avoid && (
+                    <div className="mt-4 p-4 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-lg">
+                      <h4 className="font-semibold mb-2 text-red-900 dark:text-red-100">❌ Avoid:</h4>
+                      <div className="flex flex-wrap gap-2">
+                        {result.nutritionPlan.avoid.map((item: string, i: number) => (
+                          <span key={i} className="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-100 rounded-full text-sm">
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </Card>
+              )}
 
               {/* When to Seek Medical Help */}
               <Card className="p-6 bg-destructive/10 border-destructive/30">
