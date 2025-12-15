@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Users, Heart, Code, Lightbulb, Sparkles } from "lucide-react";
+import { Users, Heart, Code, Lightbulb, Sparkles, Brain, Database, Cpu, Leaf } from "lucide-react";
 import tenaLogo from "@/assets/tena-logo.png";
 
 const teamMembers = [
@@ -26,6 +26,29 @@ const teamMembers = [
     ],
     motto: "Code is like humor. When you have to explain it, it's bad.",
     color: "from-accent/20 to-primary/20"
+  }
+];
+
+const technologies = [
+  {
+    icon: Brain,
+    title: "Machine Learning",
+    description: "Advanced ML algorithms for symptom analysis and health predictions"
+  },
+  {
+    icon: Database,
+    title: "Traditional Medicine Database",
+    description: "Curated database of 100+ Ethiopian traditional remedies and treatments"
+  },
+  {
+    icon: Cpu,
+    title: "Smart Algorithms",
+    description: "Pattern recognition algorithms matching symptoms with conditions"
+  },
+  {
+    icon: Leaf,
+    title: "Ethiopian Remedies",
+    description: "Indigenous plant-based treatments passed down through generations"
   }
 ];
 
@@ -58,6 +81,33 @@ const About = () => {
             {t('about.missionText')}
           </p>
         </Card>
+
+        {/* Technology Section */}
+        <div className="max-w-5xl mx-auto mb-16">
+          <h2 className="text-3xl font-bold text-center mb-8 flex items-center justify-center gap-3">
+            <Cpu className="w-8 h-8 text-primary" />
+            How It's Built
+          </h2>
+          
+          <div className="grid md:grid-cols-2 gap-6">
+            {technologies.map((tech, index) => (
+              <Card 
+                key={index} 
+                className="p-6 bg-card border-border hover:shadow-elevated transition-all duration-300"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <tech.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold mb-2">{tech.title}</h3>
+                    <p className="text-muted-foreground text-sm">{tech.description}</p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
 
         {/* Team Members */}
         <div className="max-w-4xl mx-auto">
@@ -124,12 +174,22 @@ const About = () => {
           </div>
           <h2 className="text-2xl font-bold mb-4">{t('about.projectInfo')}</h2>
           <p className="text-muted-foreground leading-relaxed mb-6">
-            {t('about.projectInfoText')}
+            Med AI is a comprehensive health platform that combines Machine Learning algorithms with Ethiopian traditional medicine knowledge. 
+            Our AI-powered system analyzes symptoms using pattern recognition and provides personalized health guidance alongside time-tested 
+            indigenous remedies. Built with modern technology stack including React, TypeScript, and advanced data processing algorithms.
           </p>
           <div className="flex flex-wrap justify-center gap-4 text-sm">
             <div className="flex items-center gap-2 px-4 py-2 bg-muted rounded-full">
+              <Brain className="w-4 h-4 text-primary" />
+              <span>Machine Learning</span>
+            </div>
+            <div className="flex items-center gap-2 px-4 py-2 bg-muted rounded-full">
               <Code className="w-4 h-4 text-primary" />
-              <span>Built with React & TypeScript</span>
+              <span>React & TypeScript</span>
+            </div>
+            <div className="flex items-center gap-2 px-4 py-2 bg-muted rounded-full">
+              <Leaf className="w-4 h-4 text-primary" />
+              <span>Traditional Remedies</span>
             </div>
             <div className="flex items-center gap-2 px-4 py-2 bg-muted rounded-full">
               <Heart className="w-4 h-4 text-primary" />
