@@ -56,22 +56,25 @@ const Login = () => {
           alt="Ethiopian landscape" 
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/60 via-primary/40 to-background/80 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-background/80 backdrop-blur-sm" />
       </div>
 
       {/* Login Card */}
-      <Card className="relative z-10 w-full max-w-md p-8 bg-background/80 backdrop-blur-xl border-2 border-white/20 shadow-2xl">
+      <Card className="relative z-10 w-full max-w-md p-8 bg-card/90 backdrop-blur-xl border border-border shadow-elevated">
         {/* Logo */}
         <div className="flex justify-center mb-6">
-          <img 
-            src={tenaLogo} 
-            alt="Tena Care Logo" 
-            className="w-24 h-24 object-contain"
-          />
+          <div className="w-20 h-20 rounded-2xl overflow-hidden bg-primary/10 p-2">
+            <img 
+              src={tenaLogo} 
+              alt="Med AI Logo" 
+              className="w-full h-full object-contain"
+            />
+          </div>
         </div>
         
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold mb-2">
+          <h1 className="text-3xl font-bold mb-2 flex items-center justify-center gap-2">
+            Med AI
             {isSignup ? t('login.signupTitle') : t('login.title')}
           </h1>
           <p className="text-muted-foreground">
