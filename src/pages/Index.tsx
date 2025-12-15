@@ -6,7 +6,6 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { Bot, Brain, Sparkles, Shield, Globe, Zap } from "lucide-react";
-import tenaLogo from "@/assets/tena-logo.png";
 
 const Index = () => {
   const { t } = useLanguage();
@@ -55,7 +54,7 @@ const Index = () => {
                 <Globe className="w-6 h-6 text-primary" />
               </div>
               <h3 className="text-xl font-bold mb-2">Multi-Language</h3>
-              <p className="text-muted-foreground">Access health information in Amharic, Oromo, Tigrinya, and English</p>
+              <p className="text-muted-foreground">Access health information in Amharic and English</p>
             </Card>
             
             <Card className="p-6 bg-card border-border hover:shadow-elevated transition-all hover:-translate-y-1">
@@ -98,7 +97,7 @@ const Index = () => {
               <div className="text-sm text-muted-foreground">{t('stats.remedies')}</div>
             </div>
             <div className="text-center p-6 bg-card rounded-xl border border-border">
-              <div className="text-3xl md:text-4xl font-bold text-primary mb-1">4</div>
+              <div className="text-3xl md:text-4xl font-bold text-primary mb-1">2</div>
               <div className="text-sm text-muted-foreground">{t('stats.languages')}</div>
             </div>
             <div className="text-center p-6 bg-card rounded-xl border border-border">
@@ -164,9 +163,7 @@ const Index = () => {
             <div className="grid md:grid-cols-4 gap-8 mb-8">
               <div className="md:col-span-2">
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-8 h-8 rounded-lg overflow-hidden bg-primary/10 p-1">
-                    <img src={tenaLogo} alt="Med AI" className="w-full h-full object-contain" />
-                  </div>
+                  <Brain className="w-8 h-8 text-primary" />
                   <span className="text-xl font-bold">Med AI</span>
                 </div>
                 <p className="text-muted-foreground text-sm leading-relaxed">

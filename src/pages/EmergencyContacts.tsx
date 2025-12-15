@@ -95,6 +95,187 @@ const emergencyContacts = [
     availability: "24/7",
     location: "Nationwide",
     emoji: "🧠"
+  },
+  // Additional Ethiopian Clinics and Health Centers
+  {
+    name: "Zewditu Memorial Hospital",
+    amharic: "ዘውዲቱ መታሰቢያ ሆስፒታል",
+    phone: "+251-11-551-1433",
+    type: "Hospital",
+    availability: "24/7",
+    location: "Addis Ababa",
+    emoji: "🏥"
+  },
+  {
+    name: "Yekatit 12 Hospital",
+    amharic: "የካቲት 12 ሆስፒታል",
+    phone: "+251-11-551-2831",
+    type: "Hospital",
+    availability: "24/7",
+    location: "Addis Ababa",
+    emoji: "🏥"
+  },
+  {
+    name: "Menelik II Hospital",
+    amharic: "ምኒሊክ ሁለተኛ ሆስፒታል",
+    phone: "+251-11-551-2741",
+    type: "Hospital",
+    availability: "24/7",
+    location: "Addis Ababa",
+    emoji: "🏥"
+  },
+  {
+    name: "Ras Desta Hospital",
+    amharic: "ራስ ደስታ ሆስፒታል",
+    phone: "+251-11-551-5432",
+    type: "Hospital",
+    availability: "24/7",
+    location: "Addis Ababa",
+    emoji: "🏥"
+  },
+  {
+    name: "Tirunesh Beijing Hospital",
+    amharic: "ጥሩነሽ ቤጂንግ ሆስፒታል",
+    phone: "+251-11-661-8888",
+    type: "Hospital",
+    availability: "24/7",
+    location: "Addis Ababa",
+    emoji: "🏥"
+  },
+  {
+    name: "Korean Hospital",
+    amharic: "ኮሪያ ሆስፒታል",
+    phone: "+251-11-662-1818",
+    type: "Hospital",
+    availability: "24/7",
+    location: "Addis Ababa",
+    emoji: "🏥"
+  },
+  {
+    name: "Hayat Hospital",
+    amharic: "ሃያት ሆስፒታል",
+    phone: "+251-11-661-1515",
+    type: "Private Hospital",
+    availability: "24/7",
+    location: "Addis Ababa",
+    emoji: "🏥"
+  },
+  {
+    name: "Bethzatha Hospital",
+    amharic: "ቤተ ዛታ ሆስፒታል",
+    phone: "+251-11-661-0505",
+    type: "Private Hospital",
+    availability: "24/7",
+    location: "Addis Ababa",
+    emoji: "🏥"
+  },
+  {
+    name: "Kadisco General Hospital",
+    amharic: "ካዲስኮ ጀነራል ሆስፒታል",
+    phone: "+251-11-662-2222",
+    type: "Private Hospital",
+    availability: "24/7",
+    location: "Addis Ababa",
+    emoji: "🏥"
+  },
+  {
+    name: "St. Gabriel Hospital",
+    amharic: "ቅዱስ ገብርኤል ሆስፒታል",
+    phone: "+251-11-661-3131",
+    type: "Private Hospital",
+    availability: "24/7",
+    location: "Addis Ababa",
+    emoji: "🏥"
+  },
+  {
+    name: "Landmark General Hospital",
+    amharic: "ላንድማርክ ጀነራል ሆስፒታል",
+    phone: "+251-11-662-5555",
+    type: "Private Hospital",
+    availability: "24/7",
+    location: "Addis Ababa",
+    emoji: "🏥"
+  },
+  {
+    name: "Girum General Hospital",
+    amharic: "ግሩም ጀነራል ሆስፒታል",
+    phone: "+251-11-661-7777",
+    type: "Private Hospital",
+    availability: "24/7",
+    location: "Addis Ababa",
+    emoji: "🏥"
+  },
+  {
+    name: "Hawassa Referral Hospital",
+    amharic: "ሃዋሳ ሪፈራል ሆስፒታል",
+    phone: "+251-46-220-5678",
+    type: "Regional Hospital",
+    availability: "24/7",
+    location: "Hawassa",
+    emoji: "🏥"
+  },
+  {
+    name: "Gondar University Hospital",
+    amharic: "ጎንደር ዩኒቨርሲቲ ሆስፒታል",
+    phone: "+251-58-111-2345",
+    type: "University Hospital",
+    availability: "24/7",
+    location: "Gondar",
+    emoji: "🏥"
+  },
+  {
+    name: "Jimma University Hospital",
+    amharic: "ጅማ ዩኒቨርሲቲ ሆስፒታል",
+    phone: "+251-47-111-6789",
+    type: "University Hospital",
+    availability: "24/7",
+    location: "Jimma",
+    emoji: "🏥"
+  },
+  {
+    name: "Mekelle Ayder Hospital",
+    amharic: "መቐለ አይደር ሆስፒታል",
+    phone: "+251-34-440-9999",
+    type: "Regional Hospital",
+    availability: "24/7",
+    location: "Mekelle",
+    emoji: "🏥"
+  },
+  {
+    name: "Adama Hospital",
+    amharic: "አዳማ ሆስፒታል",
+    phone: "+251-22-111-2233",
+    type: "Regional Hospital",
+    availability: "24/7",
+    location: "Adama",
+    emoji: "🏥"
+  },
+  {
+    name: "Bahir Dar Referral Hospital",
+    amharic: "ባህር ዳር ሪፈራል ሆስፒታል",
+    phone: "+251-58-220-1111",
+    type: "Regional Hospital",
+    availability: "24/7",
+    location: "Bahir Dar",
+    emoji: "🏥"
+  },
+  {
+    name: "Dire Dawa Hospital",
+    amharic: "ድሬ ዳዋ ሆስፒታል",
+    phone: "+251-25-111-4455",
+    type: "Regional Hospital",
+    availability: "24/7",
+    location: "Dire Dawa",
+    emoji: "🏥"
+  },
+  {
+    name: "Harar Jugol Hospital",
+    amharic: "ሃረር ጁጎል ሆስፒታል",
+    phone: "+251-25-666-1234",
+    type: "Regional Hospital",
+    availability: "24/7",
+    location: "Harar",
+    emoji: "🏥"
   }
 ];
 

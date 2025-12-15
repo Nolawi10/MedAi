@@ -3,9 +3,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const languages = [
   { code: "en" as const, name: "EN" },
-  { code: "am" as const, name: "አማ" },
-  { code: "om" as const, name: "OM" },
-  { code: "ti" as const, name: "ትግ" }
+  { code: "am" as const, name: "አማ" }
 ];
 
 const LanguageSelector = () => {
