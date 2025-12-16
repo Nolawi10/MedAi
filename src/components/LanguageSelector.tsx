@@ -18,11 +18,11 @@ const LanguageSelector = () => {
   return (
     <button
       onClick={cycleLanguage}
-      className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors text-sm font-medium"
+      className="flex items-center gap-1.5 px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-foreground border border-border rounded-full transition-colors text-sm font-medium"
       aria-label="Change language"
     >
-      <Languages className="w-3.5 h-3.5" />
-      <span className="hidden sm:inline">{language.toUpperCase()}</span>
+      <Languages className="w-3.5 h-3.5 text-primary" />
+      <span>{language.toUpperCase()}</span>
     </button>
   );
 };
