@@ -1,28 +1,30 @@
 import { Card } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Users, Heart, Code, Lightbulb, Sparkles, Brain, Database, Cpu, Leaf } from "lucide-react";
+import { Users, Heart, Code, Lightbulb, Sparkles, Brain, Database, Cpu, Leaf, FlaskConical, BarChart3 } from "lucide-react";
 import tenaLogo from "@/assets/tena-logo.png";
 
 const teamMembers = [
   {
     name: "Nolawi Hailu",
-    role: "Lead Developer & UI/UX Designer",
+    role: "Lead Developer, AI/ML Engineer & UI/UX Designer",
     contributions: [
-      "Frontend architecture and design system",
-      "User interface and experience design",
+      "AI & Machine Learning model development",
+      "Data research and algorithm design",
+      "Frontend architecture and UI/UX design",
+      "Traditional medicine data curation",
       "Multilingual support implementation"
     ],
-    motto: "Design is not just what it looks like, design is how it works.",
+    motto: "Innovation begins where tradition meets technology.",
     color: "from-primary/20 to-accent/20"
   },
   {
     name: "Zakir Nuredin",
-    role: "Backend Developer & Data Specialist",
+    role: "Backend Developer",
     contributions: [
       "Database architecture and optimization",
-      "API development and integration",
-      "Traditional medicine data curation"
+      "Server-side API development",
+      "Backend infrastructure setup"
     ],
     motto: "Code is like humor. When you have to explain it, it's bad.",
     color: "from-accent/20 to-primary/20"
@@ -33,22 +35,32 @@ const technologies = [
   {
     icon: Brain,
     title: "Machine Learning",
-    description: "Advanced ML algorithms for symptom analysis and health predictions"
+    description: "Advanced ML algorithms trained on medical datasets for accurate symptom analysis and health predictions"
+  },
+  {
+    icon: FlaskConical,
+    title: "AI-Powered Diagnosis",
+    description: "Neural network models that analyze symptom patterns and provide personalized health recommendations"
+  },
+  {
+    icon: BarChart3,
+    title: "Data Analytics",
+    description: "Comprehensive data research combining clinical studies with traditional Ethiopian medicine knowledge"
   },
   {
     icon: Database,
     title: "Traditional Medicine Database",
-    description: "Curated database of 100+ Ethiopian traditional remedies and treatments"
+    description: "Curated database of 100+ Ethiopian traditional remedies backed by scientific research"
   },
   {
     icon: Cpu,
     title: "Smart Algorithms",
-    description: "Pattern recognition algorithms matching symptoms with conditions"
+    description: "Pattern recognition algorithms matching symptoms with conditions using decision trees and clustering"
   },
   {
     icon: Leaf,
-    title: "Ethiopian Remedies",
-    description: "Indigenous plant-based treatments passed down through generations"
+    title: "Ethiopian Remedies Integration",
+    description: "Indigenous plant-based treatments validated through generations of traditional healing practices"
   }
 ];
 
@@ -84,12 +96,16 @@ const About = () => {
 
         {/* Technology Section */}
         <div className="max-w-5xl mx-auto mb-16">
-          <h2 className="text-3xl font-bold text-center mb-8 flex items-center justify-center gap-3">
+          <h2 className="text-3xl font-bold text-center mb-4 flex items-center justify-center gap-3">
             <Cpu className="w-8 h-8 text-primary" />
             How It's Built
           </h2>
+          <p className="text-center text-muted-foreground mb-8 max-w-3xl mx-auto">
+            Med AI is built with cutting-edge Machine Learning algorithms, extensive data research, and smart diagnostic systems 
+            combined with centuries-old Ethiopian traditional medicine knowledge.
+          </p>
           
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {technologies.map((tech, index) => (
               <Card 
                 key={index} 
@@ -174,14 +190,24 @@ const About = () => {
           </div>
           <h2 className="text-2xl font-bold mb-4">{t('about.projectInfo')}</h2>
           <p className="text-muted-foreground leading-relaxed mb-6">
-            Med AI is a comprehensive health platform that combines Machine Learning algorithms with Ethiopian traditional medicine knowledge. 
-            Our AI-powered system analyzes symptoms using pattern recognition and provides personalized health guidance alongside time-tested 
-            indigenous remedies. Built with modern technology stack including React, TypeScript, and advanced data processing algorithms.
+            Med AI is a comprehensive AI-powered health platform that combines advanced Machine Learning algorithms, 
+            neural network diagnosis systems, and extensive data research with centuries-old Ethiopian traditional medicine knowledge. 
+            Our platform uses pattern recognition, decision tree algorithms, and clustering techniques to analyze symptoms 
+            and provide personalized health guidance alongside scientifically-validated indigenous remedies. 
+            Built with modern technology stack including React, TypeScript, and Python-based ML models.
           </p>
           <div className="flex flex-wrap justify-center gap-4 text-sm">
             <div className="flex items-center gap-2 px-4 py-2 bg-muted rounded-full">
               <Brain className="w-4 h-4 text-primary" />
               <span>Machine Learning</span>
+            </div>
+            <div className="flex items-center gap-2 px-4 py-2 bg-muted rounded-full">
+              <FlaskConical className="w-4 h-4 text-primary" />
+              <span>AI Diagnosis</span>
+            </div>
+            <div className="flex items-center gap-2 px-4 py-2 bg-muted rounded-full">
+              <BarChart3 className="w-4 h-4 text-primary" />
+              <span>Data Analytics</span>
             </div>
             <div className="flex items-center gap-2 px-4 py-2 bg-muted rounded-full">
               <Code className="w-4 h-4 text-primary" />
