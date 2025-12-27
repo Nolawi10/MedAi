@@ -439,7 +439,7 @@ const NutritionGuide = () => {
   };
 
   const toggleRestriction = (restrictionId: string) => {
-    setDietaryRestrictions(prev =>
+    setSelectedRestrictions(prev =>
       prev.includes(restrictionId)
         ? prev.filter(r => r !== restrictionId)
         : [...prev, restrictionId]
@@ -746,7 +746,7 @@ const NutritionGuide = () => {
                       onCheckedChange={(checked) => {
                         setIsFasting(checked as boolean);
                         if (checked && !selectedRestrictions.includes("fasting")) {
-                          setDietaryRestrictions([...selectedRestrictions, "fasting"]);
+                          setSelectedRestrictions([...selectedRestrictions, "fasting"]);
                         }
                       }}
                     />
