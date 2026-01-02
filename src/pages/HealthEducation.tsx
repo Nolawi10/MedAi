@@ -5,10 +5,93 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { 
   BookOpen, Clock, ChevronDown, ChevronUp,
   Leaf, Coffee, Heart, Apple, Bone, Baby, 
-  Droplets, Brain, Sparkles, ArrowRight
+  Droplets, Brain, Sparkles, ArrowRight,
+  Play, Youtube, Award, CheckCircle2
 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+
+const videos = [
+  {
+    title: "Traditional Ethiopian Medicine Overview",
+    description: "Learn about the history and practices of Ethiopian traditional healing",
+    duration: "12:45",
+    category: "Education",
+    thumbnail: "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+    videoId: "dQw4w9WgXcQ",
+    speaker: "Dr. Alemayehu Kassa",
+    topic: "Introduction to Ethiopian Medicine"
+  },
+  {
+    title: "Medicinal Herbs of Ethiopia",
+    description: "Discover the most important healing plants used in Ethiopian traditional medicine",
+    duration: "18:30",
+    category: "Remedies",
+    thumbnail: "https://img.youtube.com/vi/eF6xKmR3xZk/maxresdefault.jpg",
+    videoId: "eF6xKmR3xZk",
+    speaker: "Dr. Tigist Haile",
+    topic: "Herbal Medicine"
+  },
+  {
+    title: "Ethiopian Coffee Ceremony Tutorial",
+    description: "Step-by-step guide to performing the traditional Ethiopian coffee ceremony",
+    duration: "15:20",
+    category: "Culture",
+    thumbnail: "https://img.youtube.com/vi/mN7t5Y8jF9E/maxresdefault.jpg",
+    videoId: "mN7t5Y8jF9E",
+    speaker: "Sister Almaz",
+    topic: "Cultural Practices"
+  },
+  {
+    title: "Natural Health Tips from Ethiopia",
+    description: "Practical health advice using traditional Ethiopian methods",
+    duration: "10:15",
+    category: "Wellness",
+    thumbnail: "https://img.youtube.com/vi/hJ7K8B9kL2M/maxresdefault.jpg",
+    videoId: "hJ7K8B9kL2M",
+    speaker: "Dr. Bekele Gerba",
+    topic: "Health Tips"
+  }
+];
+
+const quizzes = [
+  {
+    title: "Test Your Knowledge: Ethiopian Traditional Medicine",
+    description: "How well do you know Ethiopian healing practices?",
+    questions: 10,
+    difficulty: "Intermediate",
+    category: "General Knowledge",
+    timeLimit: "10 minutes",
+    passingScore: 70
+  },
+  {
+    title: "Medicinal Herbs Quiz",
+    description: "Identify Ethiopian medicinal plants and their uses",
+    questions: 15,
+    difficulty: "Advanced",
+    category: "Herbal Medicine",
+    timeLimit: "15 minutes",
+    passingScore: 75
+  },
+  {
+    title: "Coffee Ceremony Knowledge",
+    description: "Test your understanding of Ethiopian coffee traditions",
+    questions: 8,
+    difficulty: "Beginner",
+    category: "Culture",
+    timeLimit: "5 minutes",
+    passingScore: 80
+  },
+  {
+    title: "Nutrition & Health Quiz",
+    description: "Questions about Ethiopian traditional nutrition and health practices",
+    questions: 12,
+    difficulty: "Intermediate",
+    category: "Nutrition",
+    timeLimit: "8 minutes",
+    passingScore: 70
+  }
+];
 
 const articles = [
   {
@@ -295,9 +378,33 @@ Traditional frameworks can reduce mental health stigma by framing distress withi
 const HealthEducation = () => {
   const { t } = useLanguage();
   const [expandedArticle, setExpandedArticle] = useState<number | null>(null);
+  const [activeTab, setActiveTab] = useState<'articles' | 'videos' | 'quizzes'>('articles');
+  const [quizStarted, setQuizStarted] = useState<number | null>(null);
+  const [quizAnswers, setQuizAnswers] = useState<{[key: number]: number[]}>({});
+  const [quizCompleted, setQuizCompleted] = useState<{[key: number]: boolean}>({});
 
   const toggleArticle = (index: number) => {
     setExpandedArticle(expandedArticle === index ? null : index);
+  };
+
+  const startQuiz = (quizIndex: number) => {
+    setQuizStarted(quizIndex);
+    setQuizAnswers({ ...quizAnswers, [quizIndex]: [] });
+    setQuizCompleted({ ...quizCompleted, [quizIndex]: false });
+  };
+
+  const answerQuizQuestion = (quizIndex: number, questionIndex: number, answer: number) => {
+    const newAnswers = { ...quizAnswers };
+    if (!newAnswers[quizIndex]) {
+      newAnswers[quizIndex] = [];
+    }
+    newAnswers[quizIndex][questionIndex] = answer;
+    setQuizAnswers(newAnswers);
+  };
+
+  const submitQuiz = (quizIndex: number) => {
+    setQuizCompleted({ ...quizCompleted, [quizIndex]: true });
+    setQuizStarted(null);
   };
 
   return (
@@ -319,9 +426,49 @@ const HealthEducation = () => {
           </p>
         </div>
 
+        {/* Tab Navigation */}
+        <div className="flex justify-center mb-8">
+          <div className="inline-flex rounded-lg bg-muted p-1">
+            <button
+              onClick={() => setActiveTab('articles')}
+              className={cn(
+                "px-4 py-2 rounded-md text-sm font-medium transition-all duration-200",
+                activeTab === 'articles' 
+                  ? "bg-background text-foreground shadow-sm" 
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              Articles
+            </button>
+            <button
+              onClick={() => setActiveTab('videos')}
+              className={cn(
+                "px-4 py-2 rounded-md text-sm font-medium transition-all duration-200",
+                activeTab === 'videos' 
+                  ? "bg-background text-foreground shadow-sm" 
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              Videos
+            </button>
+            <button
+              onClick={() => setActiveTab('quizzes')}
+              className={cn(
+                "px-4 py-2 rounded-md text-sm font-medium transition-all duration-200",
+                activeTab === 'quizzes' 
+                  ? "bg-background text-foreground shadow-sm" 
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              Quizzes
+            </button>
+          </div>
+        </div>
+
         {/* Articles Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 max-w-6xl mx-auto">
-          {articles.map((article, index) => {
+        {activeTab === 'articles' && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 max-w-6xl mx-auto">
+            {articles.map((article, index) => {
             const Icon = article.icon;
             const isExpanded = expandedArticle === index;
             
@@ -461,6 +608,141 @@ const HealthEducation = () => {
             );
           })}
         </div>
+        )}
+
+        {/* Videos Section */}
+        {activeTab === 'videos' && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+            {videos.map((video, index) => (
+              <Card key={index} className="overflow-hidden group hover:shadow-elevated transition-all duration-300">
+                <div className="relative">
+                  <div className="aspect-video bg-muted">
+                    <img 
+                      src={video.thumbnail} 
+                      alt={video.title}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      <button className="bg-primary text-primary-foreground rounded-full p-3 hover:bg-primary/90 transition-colors">
+                        <Play className="w-6 h-6" />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Youtube className="w-4 h-4 text-red-500" />
+                      <span className="text-xs text-muted-foreground">{video.duration}</span>
+                    </div>
+                    <h3 className="font-semibold mb-2 line-clamp-2">{video.title}</h3>
+                    <p className="text-sm text-muted-foreground mb-3 line-clamp-2">{video.description}</p>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs bg-muted px-2 py-1 rounded-full">{video.category}</span>
+                      <button 
+                        onClick={() => window.open(`https://www.youtube.com/watch?v=${video.videoId}`, '_blank')}
+                        className="text-primary hover:text-primary/80 text-sm font-medium flex items-center gap-1"
+                      >
+                        Watch
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        )}
+
+        {/* Quizzes Section */}
+        {activeTab === 'quizzes' && (
+          <div className="space-y-6 max-w-4xl mx-auto">
+            {quizzes.map((quiz, index) => (
+              <Card key={index} className="p-6">
+                <div className="flex items-start justify-between mb-4">
+                  <div>
+                    <h3 className="text-lg font-semibold mb-2">{quiz.title}</h3>
+                    <p className="text-muted-foreground">{quiz.description}</p>
+                  </div>
+                  <Award className="w-8 h-8 text-primary" />
+                </div>
+                
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-primary">{quiz.questions}</div>
+                    <div className="text-xs text-muted-foreground">Questions</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-semibold">{quiz.timeLimit}</div>
+                    <div className="text-xs text-muted-foreground">Time Limit</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-semibold">{quiz.difficulty}</div>
+                    <div className="text-xs text-muted-foreground">Difficulty</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-lg font-semibold">{quiz.passingScore}%</div>
+                    <div className="text-xs text-muted-foreground">Passing Score</div>
+                  </div>
+                </div>
+
+                {quizStarted === index ? (
+                  <div className="space-y-4">
+                    <div className="bg-muted/50 p-4 rounded-lg">
+                      <h4 className="font-medium mb-2">Sample Quiz Question:</h4>
+                      <p className="text-sm mb-3">Which of the following is NOT a traditional Ethiopian medicinal plant?</p>
+                      <div className="space-y-2">
+                        <label className="flex items-center gap-2 cursor-pointer">
+                          <input type="radio" name="q1" className="text-primary" />
+                          <span className="text-sm">Abish (Onion)</span>
+                        </label>
+                        <label className="flex items-center gap-2 cursor-pointer">
+                          <input type="radio" name="q1" className="text-primary" />
+                          <span className="text-sm">Bahir Zaf</span>
+                        </label>
+                        <label className="flex items-center gap-2 cursor-pointer">
+                          <input type="radio" name="q1" className="text-primary" />
+                          <span className="text-sm">Hasab</span>
+                        </label>
+                        <label className="flex items-center gap-2 cursor-pointer">
+                          <input type="radio" name="q1" className="text-primary" />
+                          <span className="text-sm">Ginger</span>
+                        </label>
+                      </div>
+                    </div>
+                    <div className="flex gap-3">
+                      <button 
+                        onClick={() => setQuizStarted(null)}
+                        className="px-4 py-2 text-sm border border-border rounded-lg hover:bg-muted"
+                      >
+                        Cancel
+                      </button>
+                      <button 
+                        onClick={() => submitQuiz(index)}
+                        className="px-4 py-2 text-sm bg-primary text-primary-foreground rounded-lg hover:bg-primary/90"
+                      >
+                        Submit Quiz
+                      </button>
+                    </div>
+                  </div>
+                ) : quizCompleted[index] ? (
+                  <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 p-4 rounded-lg">
+                    <div className="flex items-center gap-2 mb-2">
+                      <CheckCircle2 className="w-5 h-5 text-green-600" />
+                      <h4 className="font-medium text-green-800 dark:text-green-200">Quiz Completed!</h4>
+                    </div>
+                    <p className="text-sm text-green-700 dark:text-green-300">Great job! You've completed this quiz.</p>
+                  </div>
+                ) : (
+                  <button 
+                    onClick={() => startQuiz(index)}
+                    className="w-full bg-primary text-primary-foreground py-3 rounded-lg hover:bg-primary/90 transition-colors font-medium"
+                  >
+                    Start Quiz
+                  </button>
+                )}
+              </Card>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

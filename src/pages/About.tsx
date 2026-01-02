@@ -2,7 +2,7 @@ import { Card } from "@/components/ui/card";
 import Navigation from "@/components/Navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Users, Heart, Code, Lightbulb, Sparkles, Brain, Database, Cpu, Leaf, FlaskConical, BarChart3 } from "lucide-react";
-import tenaLogo from "@/assets/tena-logo.png";
+import medAiLogo from "@/assets/med-ai-logo.png";
 
 const teamMembers = [
   {
@@ -185,7 +185,7 @@ const About = () => {
         <Card className="p-8 mt-16 max-w-4xl mx-auto bg-card border-border text-center">
           <div className="flex justify-center mb-4">
             <div className="w-16 h-16 rounded-2xl overflow-hidden bg-primary/10 p-2">
-              <img src={tenaLogo} alt="Med AI" className="w-full h-full object-contain" />
+              <img src={medAiLogo} alt="Med AI" className="w-full h-full object-contain" />
             </div>
           </div>
           <h2 className="text-2xl font-bold mb-4">{t('about.projectInfo')}</h2>

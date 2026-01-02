@@ -26,25 +26,38 @@ const Navigation = () => {
 
   const isActive = (path: string) => location.pathname === path;
 
-  const NavLink = ({ path, label }: { path: string; label: string }) => (
+  const NavLink = ({ path, label, requiresAuth = false }: { path: string; label: string; requiresAuth?: boolean }) => {
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const currentPath = location.pathname;
+
+  const handleClick = () => {
+    if (requiresAuth && !isAuthenticated) {
+      navigate('/login');
+    } else {
+      navigate(path);
+    }
+    setMobileMenuOpen(false);
+  };
+
+  return (
     <button
-      onClick={() => {
-        navigate(path);
-        setMobileMenuOpen(false);
-      }}
+      onClick={handleClick}
       className={cn(
         "relative px-4 py-2 text-sm font-medium transition-all duration-300 rounded-full",
-        isActive(path)
+        currentPath === path
           ? "text-primary bg-primary/10"
           : "text-foreground/70 hover:text-foreground hover:bg-foreground/5"
       )}
     >
       {label}
-      {isActive(path) && (
+      {currentPath === path && (
         <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full" />
       )}
     </button>
   );
+};
 
   return (
     <>
@@ -77,17 +90,17 @@ const Navigation = () => {
             {/* Desktop Nav Links */}
             <div className="hidden md:flex items-center gap-1 bg-muted/50 rounded-full px-2 py-1">
               <NavLink path="/" label={t('nav.home')} />
+              <NavLink path="/about" label={t('nav.about')} />
               
               {isAuthenticated && (
                 <>
                   <NavLink path="/symptom-checker" label={t('nav.symptomChecker')} />
                   <NavLink path="/remedies" label={t('nav.resources')} />
                   <NavLink path="/education" label={t('nav.education')} />
+                  <NavLink path="/hospitals" label={t('nav.hospitals')} />
                   <NavLink path="/emergency" label={t('nav.emergency')} />
                 </>
               )}
-              
-              <NavLink path="/about" label={t('nav.about')} />
             </div>
 
             {/* Right Side Actions */}
@@ -140,17 +153,17 @@ const Navigation = () => {
         )}>
           <div className="px-4 py-4 space-y-2">
             <MobileNavLink path="/" label={t('nav.home')} isActive={isActive('/')} onClick={() => { navigate('/'); setMobileMenuOpen(false); }} />
+            <MobileNavLink path="/about" label={t('nav.about')} isActive={isActive('/about')} onClick={() => { navigate('/about'); setMobileMenuOpen(false); }} />
             
             {isAuthenticated && (
               <>
                 <MobileNavLink path="/symptom-checker" label={t('nav.symptomChecker')} isActive={isActive('/symptom-checker')} onClick={() => { navigate('/symptom-checker'); setMobileMenuOpen(false); }} />
                 <MobileNavLink path="/remedies" label={t('nav.resources')} isActive={isActive('/remedies')} onClick={() => { navigate('/remedies'); setMobileMenuOpen(false); }} />
                 <MobileNavLink path="/education" label={t('nav.education')} isActive={isActive('/education')} onClick={() => { navigate('/education'); setMobileMenuOpen(false); }} />
+                <MobileNavLink path="/hospitals" label={t('nav.hospitals')} isActive={isActive('/hospitals')} onClick={() => { navigate('/hospitals'); setMobileMenuOpen(false); }} />
                 <MobileNavLink path="/emergency" label={t('nav.emergency')} isActive={isActive('/emergency')} onClick={() => { navigate('/emergency'); setMobileMenuOpen(false); }} />
               </>
             )}
-            
-            <MobileNavLink path="/about" label={t('nav.about')} isActive={isActive('/about')} onClick={() => { navigate('/about'); setMobileMenuOpen(false); }} />
 
             <div className="pt-3 border-t border-border/30 flex items-center justify-between">
               <LanguageSelector />

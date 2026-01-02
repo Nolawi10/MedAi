@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { AuthProvider } from "./contexts/AuthContext";
-import MobileNav from "./components/MobileNav";
+import ProtectedRoute from "./components/ProtectedRoute";
 import Index from "./pages/Index";
 import SymptomChecker from "./pages/SymptomChecker";
 import Remedies from "./pages/Remedies";
@@ -29,18 +29,44 @@ const App = () => (
           <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/symptom-checker" element={<SymptomChecker />} />
-            <Route path="/remedies" element={<Remedies />} />
-            <Route path="/education" element={<HealthEducation />} />
-            <Route path="/nutrition" element={<NutritionGuide />} />
-            <Route path="/emergency" element={<EmergencyContacts />} />
-            <Route path="/hospitals" element={<Hospitals />} />
             <Route path="/about" element={<About />} />
             <Route path="/login" element={<Login />} />
+            
+            {/* Protected Routes - require authentication */}
+            <Route path="/symptom-checker" element={
+              <ProtectedRoute>
+                <SymptomChecker />
+              </ProtectedRoute>
+            } />
+            <Route path="/remedies" element={
+              <ProtectedRoute>
+                <Remedies />
+              </ProtectedRoute>
+            } />
+            <Route path="/education" element={
+              <ProtectedRoute>
+                <HealthEducation />
+              </ProtectedRoute>
+            } />
+            <Route path="/nutrition" element={
+              <ProtectedRoute>
+                <NutritionGuide />
+              </ProtectedRoute>
+            } />
+            <Route path="/emergency" element={
+              <ProtectedRoute>
+                <EmergencyContacts />
+              </ProtectedRoute>
+            } />
+            <Route path="/hospitals" element={
+              <ProtectedRoute>
+                <Hospitals />
+              </ProtectedRoute>
+            } />
+            
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
-          <MobileNav />
         </BrowserRouter>
       </TooltipProvider>
       </AuthProvider>

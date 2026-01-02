@@ -9,7 +9,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { Mail, Lock, Eye, EyeOff, User } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import loginBg from "@/assets/login-bg.jpg";
-import tenaLogo from "@/assets/tena-logo.png";
+import medAiLogo from "@/assets/med-ai-logo.png";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -35,16 +35,25 @@ const Login = () => {
       return;
     }
 
-    // Perform login
-    login(email, name || email.split('@')[0]);
-    
-    toast({
-      title: t('login.success'),
-      description: isSignup ? t('login.accountCreated') : t('login.welcomeBack'),
-    });
-    
-    // Navigate to home after successful login/signup
-    setTimeout(() => navigate('/'), 1000);
+    // Perform login - for demo purposes, accept any email/password
+    // In production, you would validate against a backend
+    if (email && password) {
+      login(email, name || email.split('@')[0]);
+      
+      toast({
+        title: t('login.success'),
+        description: isSignup ? t('login.accountCreated') : t('login.welcomeBack'),
+      });
+      
+      // Navigate to home after successful login/signup
+      setTimeout(() => navigate('/'), 1000);
+    } else {
+      toast({
+        title: t('login.error'),
+        description: 'Please enter email and password',
+        variant: "destructive",
+      });
+    }
   };
 
   return (
@@ -65,7 +74,7 @@ const Login = () => {
         <div className="flex justify-center mb-6">
           <div className="w-20 h-20 rounded-2xl overflow-hidden bg-primary/10 p-2">
             <img 
-              src={tenaLogo} 
+              src={medAiLogo} 
               alt="Med AI Logo" 
               className="w-full h-full object-contain"
             />

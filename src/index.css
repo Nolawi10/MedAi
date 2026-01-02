@@ -128,3 +128,8 @@ All colors MUST be HSL.
     padding-bottom: 5rem;
   }
 }
+
+/* Video aspect ratio */
+.aspect-video {
+  aspect-ratio: 16 / 9;
+}
