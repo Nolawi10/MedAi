@@ -12,6 +12,7 @@ import Remedies from "./pages/Remedies";
 import HealthEducation from "./pages/HealthEducation";
 import NutritionGuide from "./pages/NutritionGuide";
 import EmergencyContacts from "./pages/EmergencyContacts";
+import Hospitals from "./pages/Hospitals";
 import About from "./pages/About";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
@@ -33,6 +34,7 @@ const App = () => (
             <Route path="/education" element={<HealthEducation />} />
             <Route path="/nutrition" element={<NutritionGuide />} />
             <Route path="/emergency" element={<EmergencyContacts />} />
+            <Route path="/hospitals" element={<Hospitals />} />
             <Route path="/about" element={<About />} />
             <Route path="/login" element={<Login />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
