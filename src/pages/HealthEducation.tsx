@@ -6,10 +6,16 @@ import {
   BookOpen, Clock, ChevronDown, ChevronUp,
   Leaf, Coffee, Heart, Apple, Bone, Baby, 
   Droplets, Brain, Sparkles, ArrowRight,
-  Play, Youtube, Award, CheckCircle2
+  Play, Youtube, Award, CheckCircle2, Plus, X, 
+  Video, FileText, Globe, Languages
 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 const videos = [
   {
@@ -376,12 +382,19 @@ Traditional frameworks can reduce mental health stigma by framing distress withi
 ];
 
 const HealthEducation = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [expandedArticle, setExpandedArticle] = useState<number | null>(null);
-  const [activeTab, setActiveTab] = useState<'articles' | 'videos' | 'quizzes'>('articles');
+  const [activeTab, setActiveTab] = useState<'articles' | 'videos' | 'quizzes' | 'add-video'>('articles');
   const [quizStarted, setQuizStarted] = useState<number | null>(null);
   const [quizAnswers, setQuizAnswers] = useState<{[key: number]: number[]}>({});
   const [quizCompleted, setQuizCompleted] = useState<{[key: number]: boolean}>({});
+  const [showQuizModal, setShowQuizModal] = useState(false);
+  const [currentQuiz, setCurrentQuiz] = useState<any>(null);
+  const [youtubeUrl, setYoutubeUrl] = useState('');
+  const [videoTitle, setVideoTitle] = useState('');
+  const [videoDescription, setVideoDescription] = useState('');
+  const [generatedQuiz, setGeneratedQuiz] = useState<any>(null);
+  const [quizQuestions, setQuizQuestions] = useState<any[]>([]);
 
   const toggleArticle = (index: number) => {
     setExpandedArticle(expandedArticle === index ? null : index);
@@ -405,6 +418,60 @@ const HealthEducation = () => {
   const submitQuiz = (quizIndex: number) => {
     setQuizCompleted({ ...quizCompleted, [quizIndex]: true });
     setQuizStarted(null);
+  };
+
+  const extractYoutubeVideoId = (url: string) => {
+    const regex = /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/;
+    const match = url.match(regex);
+    return match ? match[1] : null;
+  };
+
+  const generateQuizFromVideo = () => {
+    const videoId = extractYoutubeVideoId(youtubeUrl);
+    if (!videoId) {
+      alert(language === 'am' ? 'የዩቱዩብ URL ይሆኑ እና ትክኽ ይሁን' : 'Please enter a valid YouTube URL');
+      return;
+    }
+
+    // Generate quiz questions based on video content (simulated)
+    const quizData = {
+      title: language === 'am' ? `${videoTitle} ፈተማማማ` : `${videoTitle} Quiz`,
+      description: language === 'am' ? 'ይህልውትን የተማማምዎችን ይፈተፉ' : 'Test your knowledge from the video',
+      videoId: videoId,
+      questions: [
+        {
+          question: language === 'am' 
+            ? 'በዚህ ቪዲዮ ውስጥ ዋናው ዋጋ ምንጣፍ ነው?' 
+            : 'What is the main topic of this video?',
+          options: language === 'am' 
+            ? ['ባህላዊ መድሃኒት', 'ንግግርት', 'እምሔታ', 'ሁሉም አማልን']
+            : ['Traditional Medicine', 'Culture', 'Technology', 'All of the above'],
+          correct: 3
+        },
+        {
+          question: language === 'am' 
+            ? 'በቪዲዮው ውስጥ የተገለገው ዋናው ዋጋ ምንጣፍ ነው?' 
+            : 'What key concept was explained in the video?',
+          options: language === 'am' 
+            ? ['የአካል ጤና', 'የተፈጥሮ እይታ', 'የማህበር ልምልም', 'የምግብ አሰራርያ']
+            : ['Natural Health', 'Mental Wellness', 'Business Strategy', 'Food Processing'],
+          correct: 0
+        },
+        {
+          question: language === 'am' 
+            ? 'የቪዲዮው ይዘት አስተኛዘዘ ነው?' 
+            : 'The video content was informative?',
+          options: language === 'am' 
+            ? ['በጣም አስተኛዘዘ', 'በአንድ ደረጃ', 'በጣም ያልተኛዘዘ', 'አልተማማ']
+            : ['Very Informative', 'Somewhat Informative', 'Not Very Informative', 'Confusing'],
+          correct: 0
+        }
+      ]
+    };
+
+    setGeneratedQuiz(quizData);
+    setQuizQuestions(quizData.questions);
+    setShowQuizModal(true);
   };
 
   return (
@@ -438,7 +505,7 @@ const HealthEducation = () => {
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              Articles
+              {language === 'am' ? 'ጽሁፍራት' : 'Articles'}
             </button>
             <button
               onClick={() => setActiveTab('videos')}
@@ -449,7 +516,7 @@ const HealthEducation = () => {
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              Videos
+              {language === 'am' ? 'ቪዲዮዎች' : 'Videos'}
             </button>
             <button
               onClick={() => setActiveTab('quizzes')}
@@ -460,7 +527,19 @@ const HealthEducation = () => {
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
-              Quizzes
+              {language === 'am' ? 'ተማማማዎች' : 'Quizzes'}
+            </button>
+            <button
+              onClick={() => setActiveTab('add-video')}
+              className={cn(
+                "px-4 py-2 rounded-md text-sm font-medium transition-all duration-200",
+                activeTab === 'add-video' 
+                  ? "bg-background text-foreground shadow-sm" 
+                  : "text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <Plus className="w-4 h-4 inline mr-1" />
+              {language === 'am' ? 'ቪዲዮ ጨምር' : 'Add Video'}
             </button>
           </div>
         </div>
@@ -743,7 +822,160 @@ const HealthEducation = () => {
             ))}
           </div>
         )}
+
+        {/* Add Video Section */}
+        {activeTab === 'add-video' && (
+          <div className="max-w-2xl mx-auto">
+            <Card className="p-6">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-pink-600 flex items-center justify-center">
+                  <Video className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <h2 className="text-2xl font-bold">
+                    {language === 'am' ? 'ዩቱዩብ ቪዲዮ ጨምር' : 'Add YouTube Video'}
+                  </h2>
+                  <p className="text-muted-foreground">
+                    {language === 'am' ? 'ዩቱዩብ URL አስገብና ተማማማ ይፍጠሩ' : 'Enter YouTube URL and generate quiz'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <Label htmlFor="youtube-url">
+                    {language === 'am' ? 'ዩቱዩብ URL' : 'YouTube URL'}
+                  </Label>
+                  <Input
+                    id="youtube-url"
+                    type="url"
+                    placeholder={language === 'am' 
+                      ? 'https://www.youtube.com/watch?v=...' 
+                      : 'https://www.youtube.com/watch?v=...'}
+                    value={youtubeUrl}
+                    onChange={(e) => setYoutubeUrl(e.target.value)}
+                    className="mt-1"
+                  />
+                </div>
+
+                <div>
+                  <Label htmlFor="video-title">
+                    {language === 'am' ? 'የቪዲዮው አርዚቅ' : 'Video Title'}
+                  </Label>
+                  <Input
+                    id="video-title"
+                    type="text"
+                    placeholder={language === 'am' 
+                      ? 'የቪዲዮው አርዚቅ ያስገቡ' 
+                      : 'Enter video title'}
+                    value={videoTitle}
+                    onChange={(e) => setVideoTitle(e.target.value)}
+                    className="mt-1"
+                  />
+                </div>
+
+                <div>
+                  <Label htmlFor="video-description">
+                    {language === 'am' ? 'የቪዲዮው መግለጫ' : 'Video Description'}
+                  </Label>
+                  <Textarea
+                    id="video-description"
+                    placeholder={language === 'am' 
+                      ? 'የቪዲዮው መግለጫ ያስገቡ' 
+                      : 'Enter video description'}
+                    value={videoDescription}
+                    onChange={(e) => setVideoDescription(e.target.value)}
+                    className="mt-1"
+                    rows={3}
+                  />
+                </div>
+
+                <Button 
+                  onClick={generateQuizFromVideo}
+                  className="w-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90"
+                  disabled={!youtubeUrl || !videoTitle}
+                >
+                  <Globe className="w-4 h-4 mr-2" />
+                  {language === 'am' ? 'ተማማማ ይፍጠሩ' : 'Generate Quiz'}
+                </Button>
+              </div>
+            </Card>
+          </div>
+        )}
       </div>
+
+      {/* Quiz Modal */}
+      <Dialog open={showQuizModal} onOpenChange={setShowQuizModal}>
+        <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <FileText className="w-5 h-5" />
+              {generatedQuiz?.title}
+            </DialogTitle>
+          </DialogHeader>
+          
+          {generatedQuiz && (
+            <div className="space-y-6">
+              <div className="flex items-center gap-4 p-4 bg-muted/50 rounded-lg">
+                <div className="w-16 h-16 rounded-lg overflow-hidden">
+                  <img 
+                    src={`https://img.youtube.com/vi/${generatedQuiz.videoId}/maxresdefault.jpg`}
+                    alt={generatedQuiz.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="flex-1">
+                  <p className="text-sm text-muted-foreground mb-2">
+                    {generatedQuiz.description}
+                  </p>
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <Languages className="w-3 h-3" />
+                    <span>{language === 'am' ? 'በሁለል ቋርያዎች ይገለፉ' : 'Available in both languages'}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                {quizQuestions.map((question, qIndex) => (
+                  <div key={qIndex} className="p-4 border rounded-lg">
+                    <h4 className="font-medium mb-3">
+                      {qIndex + 1}. {question.question}
+                    </h4>
+                    <div className="space-y-2">
+                      {question.options.map((option: string, oIndex: number) => (
+                        <label key={oIndex} className="flex items-center gap-2 cursor-pointer p-2 rounded hover:bg-muted/50">
+                          <input 
+                            type="radio" 
+                            name={`question-${qIndex}`} 
+                            className="text-primary"
+                            onChange={() => {/* Handle answer selection */}}
+                          />
+                          <span className="text-sm">{option}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex gap-3 pt-4 border-t">
+                <Button 
+                  variant="outline" 
+                  onClick={() => setShowQuizModal(false)}
+                  className="flex-1"
+                >
+                  {language === 'am' ? 'ይቅር' : 'Close'}
+                </Button>
+                <Button 
+                  className="flex-1 bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90"
+                >
+                  {language === 'am' ? 'ፈተማማማን ይጠቀም' : 'Submit Quiz'}
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };

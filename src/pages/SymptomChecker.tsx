@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
@@ -15,20 +15,95 @@ import SymptomHistoryCard from "@/components/SymptomHistoryCard";
 
 const symptomCategories = [
   {
+    category: "General",
+    categoryAmharic: "አጠቃዋይ",
+    symptoms: [
+      { name: "Fever", nameAmharic: "ትኩሳት" },
+      { name: "Fatigue", nameAmharic: "ድካም" },
+      { name: "Headache", nameAmharic: "የራስ ምታት" },
+      { name: "Dizziness", nameAmharic: "ማዞር" },
+      { name: "Body aches", nameAmharic: "የሰፍነት ቁርጥማት" },
+      { name: "Chills", nameAmharic: "ማንቀጥቀጥ" },
+      { name: "Sweating", nameAmharic: "ላብ" },
+      { name: "Weakness", nameAmharic: "ዝለት / አቅም ማጣት" },
+      { name: "Loss of appetite", nameAmharic: "የምግብ ፍዌᎉት መቀነስ" }
+    ]
+  },
+  {
     category: "Respiratory",
-    symptoms: ["Cough", "Shortness of breath", "Chest pain", "Sore throat", "Runny nose"]
+    categoryAmharic: "የመተንፈሻ አካላት",
+    symptoms: [
+      { name: "Cough", nameAmharic: "ሳል" },
+      { name: "Shortness of breath", nameAmharic: "የትንፋሽ ማጠር" },
+      { name: "Chest pain", nameAmharic: "የደረት ህመም" },
+      { name: "Sore throat", nameAmharic: "የጉሮሮ ህመም" },
+      { name: "Runny nose", nameAmharic: "የንፍጥ መውረድ" },
+      { name: "Wet cough", nameAmharic: "አክታ ያለው ሳል" },
+      { name: "Dry cough", nameAmharic: "ደረቅ ሳል" },
+      { name: "Breathing difficulty", nameAmharic: "የመተንፈስ ችግር" },
+      { name: "Chest tightness", nameAmharic: "የደረት መጥበቅ" }
+    ]
   },
   {
     category: "Digestive",
-    symptoms: ["Nausea", "Vomiting", "Diarrhea", "Stomach pain", "Loss of appetite"]
-  },
-  {
-    category: "General",
-    symptoms: ["Fever", "Fatigue", "Headache", "Dizziness", "Body aches"]
+    categoryAmharic: "የምግብ መፍጨት",
+    symptoms: [
+      { name: "Nausea", nameAmharic: "ማቅለሽለሽ" },
+      { name: "Vomiting", nameAmharic: "ማስመለስ" },
+      { name: "Diarrhea", nameAmharic: "ተቅማጥ" },
+      { name: "Stomach pain", nameAmharic: "የሆድ ህመም" },
+      { name: "Abdominal cramps", nameAmharic: "የሆድ ቁርጠት" },
+      { name: "Constipation", nameAmharic: "ድርቀት (የሆድ)" },
+      { name: "Bloating", nameAmharic: "የሆድ መንፋት" },
+      { name: "Indigestion", nameAmharic: "የምግብ አለመፈት" },
+      { name: "Rice water stools", nameAmharic: "እንደ ሩዝ ውሃ ያለ ተቅማጥ" }
+    ]
   },
   {
     category: "Skin",
-    symptoms: ["Rash", "Itching", "Swelling", "Redness", "Dry skin"]
+    categoryAmharic: "የቆዳ",
+    symptoms: [
+      { name: "Rash", nameAmharic: "ሽፍታ" },
+      { name: "Itching", nameAmharic: "ማሳከክ" },
+      { name: "Swelling", nameAmharic: "እብጠት" },
+      { name: "Redness", nameAmharic: "መቅላት" },
+      { name: "Dry skin", nameAmharic: "የቆዳ መድረቅ" },
+      { name: "Blisters", nameAmharic: "አረፋ (ቁስል)" },
+      { name: "Skin infestation", nameAmharic: "የቆዳ ጥገኛ ትል ወረራ" }
+    ]
+  },
+  {
+    category: "Neurological",
+    categoryAmharic: "የነርቭ",
+    symptoms: [
+      { name: "Neck stiffness", nameAmharic: "የአንገት መገተር" },
+      { name: "Confusion", nameAmharic: "መደናለር" },
+      { name: "Light sensitivity (Photophobia)", nameAmharic: "ብርሃን መጥዉት" },
+      { name: "Drowsiness", nameAmharic: "ማንቀላፋት / ግልብጥብጥ ማለት" },
+      { name: "Altered mental status", nameAmharic: "የአእምሮ ሁኔታ መለወጥ" }
+    ]
+  },
+  {
+    category: "Joint & Musculoskeletal",
+    categoryAmharic: "የመገጣጠሚያ ህመም",
+    symptoms: [
+      { name: "Joint pain", nameAmharic: "የመገጣጠሚ ህመም" },
+      { name: "Muscle pain", nameAmharic: "የጡንቻ ህመም" },
+      { name: "Eye pain", nameAmharic: "የአይን ህመም" },
+      { name: "Retro-orbital pain", nameAmharic: "ከዓይን በስተጀርባ ያለ ህመም" },
+      { name: "Bleeding gums", nameAmharic: "የድድ መድማት" },
+      { name: "Palpitations", nameAmharic: "የልብ ትርታ መጨመር" },
+      { name: "Excessive hunger", nameAmharic: "ከፍተኛ የራብ ስሜት" },
+      { name: "Increased thirst (Polydipsia)", nameAmharic: "ከፍተኛ የውሃ ጥም" },
+      { name: "Frequent urination (Polyuria)", nameAmharic: "ተደጋጋሚ ሽንት" },
+      { name: "Blurred vision", nameAmharic: "የእይታ ብዥታ" },
+      { name: "Loss of taste/smell", nameAmharic: "ጣዕም/ሽታ ማጣት" },
+      { name: "Swollen glands", nameAmharic: "የዕጢዎች እብጠት" },
+      { name: "Difficulty swallowing", nameAmharic: "ለመዋጥ መቸገር" },
+      { name: "Night sweats", nameAmharic: "የሌሊት ላብ" },
+      { name: "Weight loss", nameAmharic: "የክብደት መቀነስ" },
+      { name: "Dehydration", nameAmharic: "የሰውነት ፈሳሽ ማነስ" }
+    ]
   }
 ];
 
@@ -41,7 +116,7 @@ const SymptomChecker = () => {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [result, setResult] = useState<any>(null);
   const { toast } = useToast();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigate = useNavigate();
 
   const calculateBMI = (): string => {
@@ -108,6 +183,26 @@ const SymptomChecker = () => {
         : [...prev, symptom]
     );
   };
+
+  const getSymptomTranslation = useCallback((symptom: string, language: string) => {
+    const symptomData = symptomCategories
+      .flatMap(cat => cat.symptoms)
+      .find(s => s.name === symptom);
+    
+    if (language === 'am' && symptomData) {
+      return symptomData.nameAmharic || symptomData.name;
+    }
+    return symptomData?.name || symptom;
+  }, []);
+
+  const getCategoryTranslation = useCallback((category: string, language: string) => {
+    const categoryData = symptomCategories.find(cat => cat.category === category);
+    
+    if (language === 'am' && categoryData) {
+      return categoryData.categoryAmharic || categoryData.category;
+    }
+    return categoryData?.category || category;
+  }, []);
 
   const analyzeSymptoms = async () => {
     if (!symptoms.trim() && selectedSymptoms.length === 0) {
@@ -265,11 +360,11 @@ const SymptomChecker = () => {
               )}
 
               <div>
-                <label className="block text-sm font-medium mb-2">
-                  {t('symptom.label')}
+                <label className="block text-sm font-medium mb-4">
+                  {language === 'am' ? 'ተለልች ምክት' : t('symptom.label')}
                 </label>
                 <Textarea
-                  placeholder={t('symptom.placeholder')}
+                  placeholder={language === 'am' ? 'የምግብ የሚል ተልልች እዝ...' : t('symptom.placeholder')}
                   value={symptoms}
                   onChange={(e) => setSymptoms(e.target.value)}
                   rows={4}
@@ -280,27 +375,27 @@ const SymptomChecker = () => {
               {/* Multiple Choice Symptoms */}
               <div>
                 <label className="block text-sm font-medium mb-4">
-                  {t('symptom.commonSymptoms')}
+                  {language === 'am' ? 'ተልልልች ምክት' : t('symptom.commonSymptoms')}
                 </label>
                 <div className="space-y-4">
                   {symptomCategories.map((category) => (
                     <div key={category.category} className="space-y-2">
                       <h4 className="text-sm font-semibold text-muted-foreground">
-                        {category.category}
+                        {getCategoryTranslation(category.category, language)}
                       </h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {category.symptoms.map((symptom) => (
-                          <div key={symptom} className="flex items-center space-x-2">
+                          <div key={symptom.name} className="flex items-center space-x-2">
                             <Checkbox
-                              id={symptom}
-                              checked={selectedSymptoms.includes(symptom)}
-                              onCheckedChange={() => toggleSymptom(symptom)}
+                              id={symptom.name}
+                              checked={selectedSymptoms.includes(symptom.name)}
+                              onCheckedChange={() => toggleSymptom(symptom.name)}
                             />
                             <label
-                              htmlFor={symptom}
-                              className="text-sm cursor-pointer"
+                              htmlFor={symptom.name}
+                              className="text-sm cursor-pointer decoration-none"
                             >
-                              {symptom}
+                              {getSymptomTranslation(symptom.name, language)}
                             </label>
                           </div>
                         ))}
@@ -346,7 +441,9 @@ const SymptomChecker = () => {
 
               {/* Possible Conditions */}
               <Card className="p-6 bg-gradient-card">
-                <h2 className="text-2xl font-bold mb-4">{t('symptom.conditions')}</h2>
+                <h2 className="text-2xl font-bold mb-4">
+                  {language === 'am' ? 'የሚል ሁኔታ' : t('symptom.conditions')}
+                </h2>
                 <div className="space-y-3">
                   {result.conditions.map((condition: any, index: number) => (
                     <div 
@@ -367,7 +464,9 @@ const SymptomChecker = () => {
 
               {/* General Recommendations */}
               <Card className="p-6 bg-gradient-card">
-                <h2 className="text-2xl font-bold mb-4">{t('symptom.recommendations')}</h2>
+                <h2 className="text-2xl font-bold mb-4">
+                  {language === 'am' ? 'አለልልች' : t('symptom.recommendations')}
+                </h2>
                 <ul className="space-y-3">
                   {result.recommendations.map((rec: string, index: number) => (
                     <li key={index} className="flex gap-3 p-3 bg-background rounded-lg border border-border">
@@ -381,7 +480,7 @@ const SymptomChecker = () => {
               {/* Foods to Eat */}
               <Card className="p-6 bg-gradient-card">
                 <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                  Recommended Foods
+                  {language === 'am' ? 'መረልልች' : 'Recommended Foods'}
                   <span className="text-2xl">🥗</span>
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -405,7 +504,7 @@ const SymptomChecker = () => {
               {/* Foods to Avoid */}
               <Card className="p-6 bg-gradient-card">
                 <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                  Foods to Avoid
+                  {language === 'am' ? 'ከሚልልች' : 'Foods to Avoid'}
                   <span className="text-2xl">⚠️</span>
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -429,7 +528,7 @@ const SymptomChecker = () => {
               {/* Traditional Remedies */}
               <Card className="p-6 bg-gradient-card">
                 <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                  {t('symptom.traditional')}
+                  {language === 'am' ? 'ባልልልች' : t('symptom.traditional')}
                   <span className="text-secondary">🌿</span>
                 </h2>
                 <div className="space-y-3">
@@ -448,7 +547,7 @@ const SymptomChecker = () => {
               {/* Lifestyle Recommendations */}
               <Card className="p-6 bg-gradient-card">
                 <h2 className="text-2xl font-bold mb-4 flex items-center gap-2">
-                  Lifestyle Tips
+                  {language === 'am' ? 'የልርምክት መጥር' : 'Lifestyle Tips'}
                   <span className="text-2xl">💪</span>
                 </h2>
                 <ul className="space-y-2">
@@ -464,23 +563,35 @@ const SymptomChecker = () => {
               {/* Personalized Nutrition Plan */}
               {result.nutritionPlan && (
                 <Card className="p-6 bg-gradient-card">
-                  <div className="flex items-center gap-3 mb-6">
+                  <div className="flex items-center gap-3 mb-1">
                     <Apple className="w-8 h-8 text-primary" />
-                    <h2 className="text-2xl font-bold">Your Personalized Nutrition Plan</h2>
+                    <h2 className="text-xl font-bold">
+                      {language === 'am' ? 'ለልተ የለልልች ለል ምል' : 'Your Personalized Nutrition Plan'}
+                    </h2>
                   </div>
 
                   <div className="mb-4 p-4 bg-primary/10 rounded-lg border border-primary/30">
                     <p className="text-sm">
-                      Based on your BMI of <strong className="text-primary">{result.bmiInfo.bmi}</strong> ({result.bmiInfo.category})
+                      {language === 'am' ? 
+                        `በBMIህዎይ <strong className="text-primary">{result.bmiInfo.bmi}</strong> ({result.bmiInfo.category})` :
+                        `Your BMI of <strong className="text-primary">{result.bmiInfo.bmi}</strong> ({result.bmiInfo.category})`
+                      } 
                       {result.disease && result.disease !== "none" && (
-                        <span> and your <strong className="text-primary">{result.disease}</strong> condition</span>
+                        <span>
+                          {language === 'am' ? 
+                            `እና <strong className="text-primary">{result.disease}</strong> ሁኔታ` :
+                            `and your <strong className="text-primary">{result.disease}</strong> condition`
+                          } 
+                        </span>
                       )}
                     </p>
                   </div>
 
                   <div className="grid gap-6 md:grid-cols-2">
                     <div>
-                      <h3 className="font-semibold text-lg mb-3 text-primary">🌅 Breakfast</h3>
+                      <h3 className="font-semibold text-lg mb-3 text-primary">
+                        {language === 'am' ? '🌅 ምልልች' : 'Breakfast'}
+                      </h3>
                       <ul className="space-y-2">
                         {result.nutritionPlan.breakfast.map((food: string, i: number) => (
                           <li key={i} className="flex items-start gap-2 text-sm p-2 bg-background rounded border border-border">
@@ -492,7 +603,9 @@ const SymptomChecker = () => {
                     </div>
 
                     <div>
-                      <h3 className="font-semibold text-lg mb-3 text-primary">☀️ Lunch</h3>
+                      <h3 className="font-semibold text-lg mb-3 text-primary">
+                        {language === 'am' ? '☀️ ምልልች' : 'Lunch'}
+                      </h3>
                       <ul className="space-y-2">
                         {result.nutritionPlan.lunch.map((food: string, i: number) => (
                           <li key={i} className="flex items-start gap-2 text-sm p-2 bg-background rounded border border-border">
@@ -504,7 +617,9 @@ const SymptomChecker = () => {
                     </div>
 
                     <div>
-                      <h3 className="font-semibold text-lg mb-3 text-primary">🌙 Dinner</h3>
+                      <h3 className="font-semibold text-lg mb-3 text-primary">
+                        {language === 'am' ? '🌙 ምልልች' : 'Dinner'}
+                      </h3>
                       <ul className="space-y-2">
                         {result.nutritionPlan.dinner.map((food: string, i: number) => (
                           <li key={i} className="flex items-start gap-2 text-sm p-2 bg-background rounded border border-border">
@@ -516,7 +631,9 @@ const SymptomChecker = () => {
                     </div>
 
                     <div>
-                      <h3 className="font-semibold text-lg mb-3 text-primary">🍎 Snacks</h3>
+                      <h3 className="font-semibold text-lg mb-3 text-primary">
+                        {language === 'am' ? '🍎 ምልልች' : 'Snacks'}
+                      </h3>
                       <ul className="space-y-2">
                         {result.nutritionPlan.snacks.map((food: string, i: number) => (
                           <li key={i} className="flex items-start gap-2 text-sm p-2 bg-background rounded border border-border">
@@ -530,7 +647,9 @@ const SymptomChecker = () => {
 
                   {result.nutritionPlan.focus && (
                     <div className="mt-6 p-4 bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 rounded-lg">
-                      <h4 className="font-semibold mb-2 text-green-900 dark:text-green-100">✅ Focus On:</h4>
+                      <h4 className="font-semibold mb-2 text-green-900 dark:text-green-100">
+                        ✅ {language === 'am' ? 'ተልልልች' : 'Focus On'}
+                      </h4>
                       <div className="flex flex-wrap gap-2">
                         {result.nutritionPlan.focus.map((item: string, i: number) => (
                           <span key={i} className="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 rounded-full text-sm">
@@ -543,7 +662,9 @@ const SymptomChecker = () => {
 
                   {result.nutritionPlan.avoid && (
                     <div className="mt-4 p-4 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-lg">
-                      <h4 className="font-semibold mb-2 text-red-900 dark:text-red-100">❌ Avoid:</h4>
+                      <h4 className="font-semibold mb-2 text-red-900 dark:text-red-100">
+                        ❌ {language === 'am' ? 'ማስው' : 'Avoid'}
+                      </h4>
                       <div className="flex flex-wrap gap-2">
                         {result.nutritionPlan.avoid.map((item: string, i: number) => (
                           <span key={i} className="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-100 rounded-full text-sm">
@@ -559,7 +680,7 @@ const SymptomChecker = () => {
               {/* When to Seek Medical Help */}
               <Card className="p-6 bg-destructive/10 border-destructive/30">
                 <h2 className="text-2xl font-bold mb-4 flex items-center gap-2 text-destructive">
-                  When to Seek Medical Help
+                  {language === 'am' ? 'መዲ ህልልች ልልምል' : 'When to Seek Medical Help'}
                   <span className="text-2xl">🏥</span>
                 </h2>
                 <ul className="space-y-2">
@@ -577,10 +698,11 @@ const SymptomChecker = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-xl font-bold mb-1 flex items-center gap-2">
-                      <Building2 className="w-5 h-5" />
-                      Need to see a doctor?
+                      {language === 'am' ? 'ዶልልች ህልልች?' : 'Need to see a doctor?'}
                     </h3>
-                    <p className="text-sm opacity-90">Find nearby hospitals and book appointments</p>
+                    <p className="text-sm opacity-90">
+                      {language === 'am' ? 'አለል ልልች ማለልል እን እይብል' : 'Find nearby hospitals and book appointments'}
+                    </p>
                   </div>
                   <Button
                     variant="secondary"
@@ -595,7 +717,9 @@ const SymptomChecker = () => {
 
               {/* Health History Section */}
               <div className="mt-8">
-                <h2 className="text-2xl font-bold mb-4">Your Health History</h2>
+                <h2 className="text-2xl font-bold mb-4">
+                  {language === 'am' ? 'የለልልል ምል' : 'Your Health History'}
+                </h2>
                 <SymptomHistoryCard />
               </div>
             </div>
