@@ -5,11 +5,13 @@ import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import Navigation from "@/components/Navigation";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Brain, Loader2, AlertCircle, Apple } from "lucide-react";
+import { Brain, Loader2, AlertCircle, Apple, Building2, ChevronRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useNavigate } from "react-router-dom";
+import SymptomHistoryCard from "@/components/SymptomHistoryCard";
 
 const symptomCategories = [
   {
@@ -40,6 +42,7 @@ const SymptomChecker = () => {
   const [result, setResult] = useState<any>(null);
   const { toast } = useToast();
   const { t } = useLanguage();
+  const navigate = useNavigate();
 
   const calculateBMI = (): string => {
     if (!weight || !height) return "0";
@@ -568,6 +571,33 @@ const SymptomChecker = () => {
                   ))}
                 </ul>
               </Card>
+
+              {/* Find Hospital CTA */}
+              <Card className="p-6 bg-gradient-to-r from-primary to-accent text-primary-foreground">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="text-xl font-bold mb-1 flex items-center gap-2">
+                      <Building2 className="w-5 h-5" />
+                      Need to see a doctor?
+                    </h3>
+                    <p className="text-sm opacity-90">Find nearby hospitals and book appointments</p>
+                  </div>
+                  <Button
+                    variant="secondary"
+                    className="rounded-full"
+                    onClick={() => navigate("/hospitals")}
+                  >
+                    Find Hospitals
+                    <ChevronRight className="w-4 h-4 ml-1" />
+                  </Button>
+                </div>
+              </Card>
+
+              {/* Health History Section */}
+              <div className="mt-8">
+                <h2 className="text-2xl font-bold mb-4">Your Health History</h2>
+                <SymptomHistoryCard />
+              </div>
             </div>
           )}
         </div>

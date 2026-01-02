@@ -1,7 +1,7 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext";
-import { Home, Stethoscope, Leaf, BookOpen, Apple, Phone, Users } from "lucide-react";
+import { Home, Stethoscope, Leaf, BookOpen, Apple, Phone, Users, Building2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const MobileNav = () => {
@@ -16,15 +16,14 @@ const MobileNav = () => {
   ];
 
   const protectedNavItems = [
-    { path: '/symptom-checker', icon: Stethoscope, label: t('nav.symptomChecker') },
-    { path: '/remedies', icon: Leaf, label: t('nav.remedies') },
-    { path: '/nutrition', icon: Apple, label: t('nav.nutrition') },
-    { path: '/education', icon: BookOpen, label: t('nav.education') },
-    { path: '/emergency', icon: Phone, label: t('nav.emergency') },
+    { path: '/symptom-checker', icon: Stethoscope, label: 'Check' },
+    { path: '/hospitals', icon: Building2, label: 'Hospitals' },
+    { path: '/remedies', icon: Leaf, label: 'Remedies' },
+    { path: '/emergency', icon: Phone, label: 'Emergency' },
   ];
 
   const navItems = isAuthenticated 
-    ? [...publicNavItems, ...protectedNavItems]
+    ? [...publicNavItems.slice(0, 1), ...protectedNavItems, ...publicNavItems.slice(1)]
     : publicNavItems;
 
   return (
@@ -38,7 +37,7 @@ const MobileNav = () => {
       )}>
         <div className={cn(
           "grid gap-1 px-2 py-2 pb-safe",
-          isAuthenticated ? 'grid-cols-7' : 'grid-cols-2'
+          isAuthenticated ? 'grid-cols-6' : 'grid-cols-2'
         )}>
           {navItems.map((item) => {
             const isActive = location.pathname === item.path;
