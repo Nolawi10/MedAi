@@ -1,139 +1,187 @@
 # Med-Ethio-AI
 
-## Project Description
+<p align="center">
+  <img src="https://img.shields.io/badge/Healthcare-Tech-0F766E?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Ethiopian-Knowledge-8B5E3C?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/React-TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
+</p>
 
-Med-Ethio-AI is a comprehensive healthcare platform dedicated to preserving and sharing Ethiopia's rich traditional medicine knowledge while integrating modern healthcare services. The application serves as a digital bridge between ancient Ethiopian healing practices and contemporary medical needs.
+<p align="center"><strong>A digital bridge between Ethiopian traditional-medicine knowledge and modern healthcare discovery.</strong></p>
 
-### Key Features
+<p align="center">
+  <a href="https://github.com/Nolawi10/MedAi">Repository</a> ·
+  <a href="https://github.com/Nolawi10">Author</a>
+</p>
 
-#### 🌿 **Traditional Remedies Database**
-- Extensive collection of Ethiopian medicinal plants and herbs
-- Detailed scientific information including botanical names, preparation methods, and dosage guidelines
-- Amharic translations for local accessibility
-- High-quality images of each medicinal plant
-- Search functionality by name, scientific name, or therapeutic use
+---
 
-#### 🏥 **Hospital Directory**
-- Comprehensive database of Ethiopian hospitals and healthcare facilities
-- Real-time availability and wait time information
-- Specialization filtering (cardiology, pediatrics, emergency care, etc.)
-- Location-based search and distance calculation
-- Online appointment booking system
+## The Idea
 
-#### 📚 **Health Education Hub**
-- Educational articles about Ethiopian traditional medicine
-- Video tutorials from healthcare professionals
-- Interactive quizzes to test knowledge
-- Topics include herbal medicine, nutrition, mental health, and cultural practices
-- Tabbed interface for easy navigation between content types
+Ethiopia has a rich body of traditional medicinal knowledge, yet much of that knowledge is difficult to discover, organize, and pass between generations.
 
-#### 🍎 **Symptom Checker**
-- AI-powered symptom analysis tool
-- Traditional remedy suggestions based on symptoms
-- Integration with both modern and traditional healthcare approaches
-- User-friendly symptom input interface
+**Med-Ethio-AI** explores how software can help preserve that knowledge while giving users a modern interface for healthcare information and services.
 
-#### 🥗 **Nutrition Guide**
-- Ethiopian traditional food recommendations
-- Nutritional information for local ingredients
-- Diet plans for various health conditions
-- Integration with traditional medicinal foods
+> **Preserve knowledge → Improve access → Connect communities → Encourage informed healthcare decisions**
 
-#### 🆘 **Emergency Services**
-- Quick access to emergency contacts
-- Location-based emergency facility finder
-- First aid guides for common emergencies
-- Ambulance service information
+---
 
-### Technology Stack
+## Platform Overview
 
-- **Frontend**: React with TypeScript
-- **UI Framework**: shadcn/ui components
-- **Styling**: Tailwind CSS with custom design system
-- **Build Tool**: Vite for fast development and building
-- **Icons**: Lucide React for consistent iconography
-- **State Management**: React Context API for authentication and language
-- **Routing**: React Router DOM with protected routes
-- **Responsive Design**: Mobile-first approach with desktop optimization
+| Area | Purpose |
+|---|---|
+| **Medicinal Plants** | Browse Ethiopian medicinal plants, botanical information, uses, and educational material. |
+| **Hospital Directory** | Discover healthcare facilities and filter by available information. |
+| **Health Education** | Provide educational content around health, nutrition, and traditional practices. |
+| **Symptom Interface** | Explore an AI-assisted symptom-information experience. |
+| **Nutrition** | Present information about Ethiopian foods and nutritional concepts. |
+| **Emergency Access** | Surface emergency resources and first-aid information. |
+| **Language Access** | Support locally accessible content, including Amharic-oriented experiences. |
 
-### Cultural Significance
+---
 
-This project plays a crucial role in:
+## Important Health Disclaimer
 
-1. **Preservation**: Digitizing centuries-old Ethiopian medical knowledge that might otherwise be lost
-2. **Accessibility**: Making traditional medicine information accessible to younger generations
-3. **Integration**: Bridging traditional practices with modern healthcare systems
-4. **Education**: Providing reliable information about Ethiopian medicinal plants
-5. **Community**: Supporting local healthcare infrastructure and traditional healers
+This project is an **educational and technology prototype**, not a substitute for professional medical care.
 
-### Target Audience
+Traditional remedies and symptom information should not be treated as diagnoses or prescriptions. Medical decisions should be made with qualified healthcare professionals, especially for emergencies, pregnancy, children, allergies, drug interactions, or serious symptoms.
 
-- **Ethiopian Citizens**: Seeking accessible healthcare information and traditional remedies
-- **Healthcare Professionals**: Looking to integrate traditional medicine into modern practice
-- **Researchers**: Studying Ethiopian medicinal plants and traditional healing methods
-- **Diaspora**: Maintaining connection to Ethiopian health traditions
-- **Students**: Learning about Ethiopian culture and traditional medicine
+---
 
-## Project info
+## Experience Flow
 
-**URL**: https://github.com/Nolawi10/med-ethio-ai
+```text
+        USER
+         │
+         ▼
+   Explore / Search
+         │
+    ┌────┼────┐
+    ▼    ▼    ▼
+ Plants Health Hospitals
+    │    │    │
+    └────┼────┘
+         ▼
+ Educational Context
+         │
+         ▼
+ Informed Next Step
+```
 
-## How can I edit this code?
+---
 
-There are several ways of editing your application.
+## Technology
 
-**Use your preferred IDE**
+<p align="center">
+<img src="https://skillicons.dev/icons?i=typescript,react,vite,tailwind,html,css" />
+</p>
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+**Frontend:** React + TypeScript  
+**Build:** Vite  
+**UI:** shadcn/ui  
+**Styling:** Tailwind CSS  
+**Routing:** React Router  
+**Icons:** Lucide React  
+**State:** React Context API
 
-Follow these steps:
+---
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## Cultural Significance
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+### Preservation
 
-# Step 3: Install the necessary dependencies.
-npm i
+Digitizing information can help make Ethiopian medicinal-plant knowledge easier to organize and study.
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+### Accessibility
+
+A modern, searchable interface can make educational information more approachable for younger users and the diaspora.
+
+### Research
+
+A structured knowledge layer can support future research into medicinal plants, traditional practices, and the relationship between cultural knowledge and modern healthcare.
+
+### Community
+
+The long-term goal is to create technology that respects local knowledge while encouraging responsible engagement with professional healthcare.
+
+---
+
+## Target Users
+
+- Ethiopian citizens seeking educational health information
+- Students learning about Ethiopian medicinal plants
+- Researchers studying traditional medicine
+- Healthcare and public-health communities
+- The Ethiopian diaspora
+- Developers and researchers exploring culturally relevant health technology
+
+---
+
+## Getting Started
+
+### Requirements
+
+- Node.js
+- npm
+
+### Installation
+
+```bash
+git clone https://github.com/Nolawi10/MedAi.git
+cd MedAi
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Build for production with:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+npm run build
+```
 
-**Use GitHub Codespaces**
+---
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Project Structure
 
-## What technologies are used for this project?
+```text
+MedAi/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── hooks/
+│   ├── contexts/
+│   └── main.tsx
+├── public/
+├── package.json
+├── vite.config.*
+└── README.md
+```
 
-This project is built with:
+---
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Roadmap
 
-## How can I deploy this project?
+- Expand the medicinal-plant knowledge base
+- Add stronger source attribution for educational content
+- Improve Amharic localization
+- Add richer hospital and facility data
+- Develop safer AI-assisted health-information workflows
+- Add research-oriented plant and remedy metadata
+- Improve accessibility and mobile performance
 
-This project can be deployed on any platform that supports React applications, such as:
+---
 
-- Vercel
-- Netlify
-- GitHub Pages
-- Heroku
-- AWS Amplify
+## Development Status
 
-For deployment, build the project using `npm run build` and deploy the contents of the `dist` folder.
+**Prototype / educational platform**
+
+The project is designed as a foundation for further development in culturally relevant digital-health technology.
+
+---
+
+## License
+
+See the repository license for usage terms.
+
+---
+
+<p align="center"><strong>Technology should preserve knowledge, improve access, and respect the people it serves.</strong></p>
